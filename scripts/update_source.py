@@ -79,17 +79,28 @@ def latest_ipa(owner: str, repo: str) -> dict:
 
     bundle_id, version = ipa_metadata(url)
     published = release.get("published_at") or datetime.now(timezone.utc).isoformat()
+    description = (release.get("body") or "").strip() or repo
+    size = int(asset.get("size", 0))
+    icon_url = f"https://github.com/{owner}.png?size=512"
     return {
         "name": repo,
         "bundleIdentifier": bundle_id,
         "developerName": owner,
         "subtitle": "",
+        "localizedDescription": description,
+        "iconURL": icon_url,
+        # Keep legacy fields for source readers that predate AltSource v2.
+        "version": version,
+        "versionDate": published,
+        "versionDescription": description,
+        "downloadURL": url,
+        "size": size,
         "versions": [{
             "version": version,
             "date": published,
             "downloadURL": url,
-            "size": int(asset.get("size", 0)),
-            "localizedDescription": (release.get("body") or "").strip(),
+            "size": size,
+            "localizedDescription": description,
         }],
     }
 
@@ -105,6 +116,8 @@ def main() -> None:
     source = {
         "name": "321-apps",
         "identifier": "io.github.majinnn.321-apps",
+        "sourceURL": "https://raw.githubusercontent.com/majinnn/321-apps/main/apps.json",
+        "iconURL": "https://github.com/huami1314.png?size=512",
         "apps": apps,
     }
     OUTPUT.write_text(json.dumps(source, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

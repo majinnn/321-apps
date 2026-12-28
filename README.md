@@ -27,4 +27,6 @@ The repository's Raw URL is `https://raw.githubusercontent.com/majinnn/321-apps/
 
 The workflow reads the release asset itself to get the IPA's `CFBundleIdentifier` and `CFBundleShortVersionString`, so those fields do not need to be guessed. It downloads each IPA during the workflow run but does not copy IPA files into this repository; the source points to the upstream GitHub Release asset.
 
+Each app entry includes the required `iconURL` and `localizedDescription` fields, along with legacy top-level version fields for broader source-reader compatibility. The current icon URL uses the developer's GitHub avatar; replace it with an app-specific direct image URL if you want individual app icons.
+
 The update script is in [`scripts/update_source.py`](scripts/update_source.py). Add more `(owner, repository, subtitle)` entries to `REPOSITORIES` to track more apps.
