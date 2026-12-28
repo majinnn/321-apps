@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 from io import BytesIO
 from pathlib import Path
 from plistlib import loads as load_plist
+from urllib.error import HTTPError
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,6 +20,21 @@ OUTPUT = ROOT / "apps.json"
 REPOSITORIES = (
     ("huami1314", "WCLab", "微信实验室"),
     ("huami1314", "GestaltX", "GestaltX"),
+    ("kolbicz", "WQFiles", "文件管理与缓存清理"),
+    ("huami1314", "mloc", "虚拟定位工具"),
+    ("VincentGan260", "GlassForSlabs", "直板也要玻璃"),
+    ("LinkPass888", "placard", "Placard"),
+    ("huami1314", "BattLab", "电池遥测查看器"),
+    ("123huaiyy", "LiveContainer-Ultimate", "LiveContainer 三合一版"),
+    ("LinkPass888", "AirBeep", "系统提示音控制"),
+    ("and101", "RedditFilter", "Reddit 内容过滤"),
+    ("adnan120hz", "WorkTweaks", "iOS 系统功能调整"),
+    ("Kianuni", "Camlo", "动态锁屏壁纸"),
+    ("missuo", "kumone", "雲の音音乐播放器"),
+    ("copymuse", "iReloc", "iReloc 虚拟定位"),
+    ("FrizzleM", "SideInstaller", "SideStore 安装工具"),
+    ("Reukix", "Reloc", "Reloc 虚拟外设定位"),
+    ("soci-art", "3uFPSync-iOS", "3u 授权同步工具"),
 )
 
 
@@ -63,12 +79,19 @@ def ipa_metadata(ipa_url: str) -> tuple[str, str]:
     return str(bundle_id), str(version)
 
 
-def latest_ipa(owner: str, repo: str) -> dict:
-    release = request_json(f"https://api.github.com/repos/{owner}/{repo}/releases/latest")
+def latest_ipa(owner: str, repo: str) -> dict | None:
+    try:
+        release = request_json(f"https://api.github.com/repos/{owner}/{repo}/releases/latest")
+    except HTTPError as error:
+        if error.code == 404:
+            print(f"SKIP {owner}/{repo}: no published GitHub release")
+            return None
+        raise
     assets = release.get("assets", [])
     ipa_assets = [asset for asset in assets if asset.get("name", "").lower().endswith(".ipa")]
     if not ipa_assets:
-        raise RuntimeError(f"Latest release for {owner}/{repo} has no .ipa asset")
+        print(f"SKIP {owner}/{repo}: latest release has no .ipa asset")
+        return None
 
     # Prefer the standard sideload build if a release includes multiple IPAs.
     ipa_assets.sort(key=lambda asset: ("troll" in asset["name"].lower(), asset["name"].lower()))
@@ -109,14 +132,18 @@ def main() -> None:
     apps = []
     for owner, repo, subtitle in REPOSITORIES:
         app = latest_ipa(owner, repo)
+        if app is None:
+            continue
         app["subtitle"] = subtitle
         apps.append(app)
         print(f"Found {app['name']} {app['versions'][0]['version']} ({app['bundleIdentifier']})")
+    if not apps:
+        raise RuntimeError("No apps with downloadable IPA assets were found; refusing to publish an empty source")
 
     source = {
         "name": "321-apps",
         "identifier": "io.github.majinnn.321-apps",
-        "sourceURL": "https://raw.githubusercontent.com/majinnn/321-apps/main/apps.json",
+        "sourceURL": "https://cdn.jsdelivr.net/gh/majinnn/321-apps@main/apps.json",
         "apps": apps,
     }
     OUTPUT.write_text(json.dumps(source, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

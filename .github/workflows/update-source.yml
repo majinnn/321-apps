@@ -36,3 +36,6 @@ jobs:
           git add apps.json
           git commit -m "Update SideStore app versions"
           git push
+
+      - name: Purge jsDelivr source cache
+        run: curl --fail --silent --show-error "https://purge.jsdelivr.net/gh/majinnn/321-apps@main/apps.json"
