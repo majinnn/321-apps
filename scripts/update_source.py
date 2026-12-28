@@ -117,7 +117,6 @@ def main() -> None:
         "name": "321-apps",
         "identifier": "io.github.majinnn.321-apps",
         "sourceURL": "https://raw.githubusercontent.com/majinnn/321-apps/main/apps.json",
-        "iconURL": "https://github.com/huami1314.png?size=512",
         "apps": apps,
     }
     OUTPUT.write_text(json.dumps(source, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
