@@ -21,6 +21,8 @@ jobs:
           python-version: "3.x"
 
       - name: Build source from latest upstream releases
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: python scripts/update_source.py
 
       - name: Commit source when it changed
