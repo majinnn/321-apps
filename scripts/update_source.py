@@ -4,9 +4,7 @@
 from __future__ import annotations
 
 import json
-import os
 import re
-import urllib.error
 import urllib.request
 import zipfile
 from datetime import datetime, timezone
@@ -100,8 +98,8 @@ def main() -> None:
         print(f"Found {app['name']} {app['versions'][0]['version']} ({app['bundleIdentifier']})")
 
     source = {
-        "name": "huami1314 SideStore Source",
-        "identifier": "io.github.huami1314.sidestore-source",
+        "name": "321-apps",
+        "identifier": "io.github.majinnn.321-apps",
         "apps": apps,
     }
     OUTPUT.write_text(json.dumps(source, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

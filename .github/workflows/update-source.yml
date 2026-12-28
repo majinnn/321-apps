@@ -1,4 +1,4 @@
-name: Update SideStore source
+name: Update 321-apps source
 
 on:
   workflow_dispatch:

@@ -1,4 +1,4 @@
-# huami1314 SideStore Source
+# 321-apps
 
 This repository publishes an AltStore-compatible source for SideStore. A GitHub Actions workflow checks the latest GitHub Releases for WCLab and GestaltX every six hours, reads each IPA's actual bundle ID and marketing version, and updates `apps.json` when either release changes.
 
@@ -7,16 +7,16 @@ This repository publishes an AltStore-compatible source for SideStore. A GitHub 
 After pushing this repository to GitHub, add this URL in SideStore → Sources → `+`:
 
 ```text
-https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/YOUR_REPOSITORY/main/apps.json
+https://raw.githubusercontent.com/majinnn/321-apps/main/apps.json
 ```
 
 You can also use the one-tap URL:
 
 ```text
-sidestore://source?url=https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/YOUR_REPOSITORY/main/apps.json
+sidestore://source?url=https://raw.githubusercontent.com/majinnn/321-apps/main/apps.json
 ```
 
-Replace both placeholders with the account and repository name you chose.
+The repository's Raw URL is `https://raw.githubusercontent.com/majinnn/321-apps/main/apps.json`.
 
 ## First run
 
