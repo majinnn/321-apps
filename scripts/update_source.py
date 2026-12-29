@@ -35,12 +35,18 @@ REPOSITORIES = (
     ("FrizzleM", "SideInstaller", "SideStore 安装工具"),
     ("Reukix", "Reloc", "Reloc 虚拟外设定位"),
     ("soci-art", "3uFPSync-iOS", "3u 授权同步工具"),
+    ("mengangs", "ipadn", "iPad 应用安装工具"),
+    ("huami1314", "Awe", "Awe"),
+    ("Ping-2o", "lara-f2", "Lara F2"),
+    ("34306", "FilzaJailed27", "Filza 文件管理器"),
+    ("talltze", "GlassKing", "GlassKing"),
 )
 
 # Optional app-specific icon URLs. Leave an app out to use its GitHub owner's avatar.
 # Use a public direct image URL (for example, a PNG hosted in this repository).
 ICON_URLS = {
     ("huami1314", "WCLab"): "https://pic2.ziyuan.wang/user/sakura/2026/12/wclab_9f3d66e53c88e.webp",
+    ("huami1314", "GestaltX"): "https://pic2.ziyuan.wang/user/sakura/2026/12/GestaltX_595a1f44e6d90.webp",
     ("kolbicz", "WQFiles"): "https://pic2.ziyuan.wang/user/sakura/2026/12/AppIcon76x76@2x~ipad_e5eca0fd0037d.png",
     ("huami1314", "mloc"): "https://pic2.ziyuan.wang/user/sakura/2026/12/wloc-icon_517b8ea7cdd28.webp",
     ("VincentGan260", "GlassForSlabs"): "https://pic2.ziyuan.wang/user/sakura/2026/12/GlassForSlabs_39f75c84d6dd4.png",
@@ -56,6 +62,11 @@ ICON_URLS = {
     ("FrizzleM", "SideInstaller"): "https://pic2.ziyuan.wang/user/sakura/2026/12/favicon-192_2506f62759ffa.webp",
     ("Reukix", "Reloc"): "https://pic2.ziyuan.wang/user/sakura/2026/12/icon_21f31305b1c2b.png",
     ("soci-art", "3uFPSync-iOS"): "https://pic2.ziyuan.wang/user/sakura/2026/12/icon_fb250cdb395e3.webp",
+    ("mengangs", "ipadn"): "https://pic2.ziyuan.wang/user/sakura/2026/12/ipadn_936787d42e33e.webp",
+    ("huami1314", "Awe"): "https://pic2.ziyuan.wang/user/sakura/2026/12/aweicon_feec18ec44534.webp",
+    ("Ping-2o", "lara-f2"): "https://pic2.ziyuan.wang/user/sakura/2026/12/lara_cdfe1eb55ef41.webp",
+    ("34306", "FilzaJailed27"): "https://pic2.ziyuan.wang/user/sakura/2026/12/doc_iconfz_320_c258d62223f55.webp",
+    ("talltze", "GlassKing"): "https://pic2.ziyuan.wang/user/sakura/2026/12/GlassKing_360f9e5c008de.webp",
 }
 
 
