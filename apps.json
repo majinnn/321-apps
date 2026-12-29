@@ -4,50 +4,6 @@
   "sourceURL": "https://cdn.jsdelivr.net/gh/majinnn/321-apps@main/apps.json",
   "apps": [
     {
-      "name": "WCLab",
-      "bundleIdentifier": "com.huami.wclab",
-      "developerName": "huami1314",
-      "subtitle": "微信实验室",
-      "localizedDescription": "- 修复：显式声明非空 `UILaunchScreen` 与 `UIApplicationSceneManifest`，防止部分签名工具重签后偶发全面屏上下黑边问题",
-      "iconURL": "https://pic2.ziyuan.wang/user/sakura/2026/12/wclab_9f3d66e53c88e.webp",
-      "version": "2.0.5",
-      "versionDate": "2026-12-16T08:43:18Z",
-      "versionDescription": "- 修复：显式声明非空 `UILaunchScreen` 与 `UIApplicationSceneManifest`，防止部分签名工具重签后偶发全面屏上下黑边问题",
-      "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.5/WCLab_2.0.5.ipa",
-      "size": 1152643,
-      "versions": [
-        {
-          "version": "2.0.5",
-          "date": "2026-12-16T08:43:18Z",
-          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.5/WCLab_2.0.5.ipa",
-          "size": 1152643,
-          "localizedDescription": "- 修复：显式声明非空 `UILaunchScreen` 与 `UIApplicationSceneManifest`，防止部分签名工具重签后偶发全面屏上下黑边问题"
-        }
-      ]
-    },
-    {
-      "name": "GestaltX",
-      "bundleIdentifier": "com.huami.gestultx",
-      "developerName": "huami1314",
-      "subtitle": "GestaltX",
-      "localizedDescription": "English | [简体中文](https://github.com/huamidev/GestaltX/blob/v1.2.4/CHANGELOG_ZH-CN.md)\n\nBuild `12230121`.\n\n### Fixed\n\n- Fixed MobileGestalt token acquisition failing on iOS 27.3.1 after the App Group container path switches to another UUID.\n- Improved LiveContainer handling: safely supports an additional empty App Group on iOS 27.3+ while active and protected containers remain blocked.\n- Removed the ineffective legacy fallback after iOS 27.3+ race failures.",
-      "iconURL": "https://pic2.ziyuan.wang/user/sakura/2026/12/GestaltX_595a1f44e6d90.webp",
-      "version": "1.2.4",
-      "versionDate": "2026-12-22T17:32:00Z",
-      "versionDescription": "English | [简体中文](https://github.com/huamidev/GestaltX/blob/v1.2.4/CHANGELOG_ZH-CN.md)\n\nBuild `12230121`.\n\n### Fixed\n\n- Fixed MobileGestalt token acquisition failing on iOS 27.3.1 after the App Group container path switches to another UUID.\n- Improved LiveContainer handling: safely supports an additional empty App Group on iOS 27.3+ while active and protected containers remain blocked.\n- Removed the ineffective legacy fallback after iOS 27.3+ race failures.",
-      "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.2.4/GestaltX_1.2.4.ipa",
-      "size": 7142403,
-      "versions": [
-        {
-          "version": "1.2.4",
-          "date": "2026-12-22T17:32:00Z",
-          "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.2.4/GestaltX_1.2.4.ipa",
-          "size": 7142403,
-          "localizedDescription": "English | [简体中文](https://github.com/huamidev/GestaltX/blob/v1.2.4/CHANGELOG_ZH-CN.md)\n\nBuild `12230121`.\n\n### Fixed\n\n- Fixed MobileGestalt token acquisition failing on iOS 27.3.1 after the App Group container path switches to another UUID.\n- Improved LiveContainer handling: safely supports an additional empty App Group on iOS 27.3+ while active and protected containers remain blocked.\n- Removed the ineffective legacy fallback after iOS 27.3+ race failures."
-        }
-      ]
-    },
-    {
       "name": "WQFiles",
       "bundleIdentifier": "cz.kolbi.wqfiles",
       "developerName": "kolbicz",
@@ -70,90 +26,134 @@
       ]
     },
     {
-      "name": "mloc",
-      "bundleIdentifier": "com.huami.mloc",
+      "name": "lara-f2",
+      "bundleIdentifier": "com.roooot.lara",
+      "developerName": "Ping-2o",
+      "subtitle": "Lara F2",
+      "localizedDescription": "# v2.0.3-terminus — hybrid smart port (audit 190)\r\n\r\nOff-main prerelease on `terminus-only` (main/release untouched).\r\n\r\n## What changed\r\n\r\n### 39-bit classic path restored (lara main v1.1.3 proven primitive)\r\n- Restored F2 sel0/23-op templates + profile-driven socket carrier + H12/H13\r\n  clone transport (`f2leak_tpl*.hwx`, `leak23*.hwx`, `terminus_backend.*`).\r\n- Clone architecture is profile-driven (`clone_architecture` preferred, subtype\r\n  fallback); direct remains preferred when available.\r\n- Terminus runtime is reserved for 42-bit/MTE and explicit\r\n  `-terminusdirect` / `-terminusbulk` on 39-bit.\r\n\r\n### 42-bit/MTE path — Cyanide-terminus beta-4 policy + selected beta-5 fixes\r\n- Default is ANE-direct with a persistent acknowledged bulk session kept open\r\n  for the session (no close-after-init). Socket carrier is opt-in\r\n  (`-terminussocket`) only, and `socket_compatible=false` is accepted.\r\n- Kept safe beta-5 fixes: 42-bit MTE tag preservation, H18 freeze-pointer MTE\r\n  repair, S9 carrier proof, live RemoteCall layout resolver, XNU\r\n  exception-handler teardown / machine-flag restore.\r\n- Audit 190 P0/P1: aperture `0xfffffd...` accepted only on 42-bit while the\r\n  39-bit band is rejected on 42-bit; bulk `restorePending` state retains the\r\n  context until both caches verify restored; bounded cleanup ordering restores\r\n  socket queue/close before ANE drain; template catalog hash cached;\r\n  `-terminusdirect`/`-terminusbulk` wired; no-readback/blocked exact writes\r\n  (`kwrite64_exact_noreadback`/`kwrite64_exact_blocked`,\r\n  `tr_write64_exact_noreadback`/`tr_write64_exact_blocked`) wired into\r\n  RemoteCall TRO/mutex/guard/AST handoffs; exact-write scratch deferred on\r\n  socket paths; MTE selftest read-only safe mode; dead legacy Duo overlay\r\n  files (`terminus_remote_call.*`, `terminus_worker_io.*`, `terminus_stub.h`)\r\n  removed.\r\n- `laramgr.swift`: foreground resume always routed off-main via\r\n  `resumeAfterBackground()`/`cleanupQueue`; background suspend restores the\r\n  socket queue first with a bounded ANE drain (3s).\r\n\r\n## Verification (24A435, iPhone17,5, 39-bit, non-MTE)\r\n\r\nDefault 39-bit classic path (`-slideclear -lifetest -lifetestnsbar -terminusselftest`):\r\n- cold pin 1469 ms, proc anchor 41 ms, init 1885 ms, socket carrier active,\r\n  queue_restored=1, selftest rc=0, RemoteCall getpid=529, NSBar apply/update/stop\r\n  1/1/1, no panic, exit 0.\r\n- clone transport available `subtype=9 arch=h17 token=h17g (direct preferred)`;\r\n  native templates `f2leak_tpl/leak23` selected.\r\n\r\nForced `-terminusbulk` (ANE-direct + persistent bulk on 24A435):\r\n- runtime direct=1 bulk=1 carrier=ane-direct, selftest rc=0, libkrw selftest\r\n  rc=0, lifecycle foreground resume off-main preserved context, exit 0.\r\n\r\n## Caveats / not verified on hardware\r\n- **No 42-bit/MTE hardware available (A19 Pro / iPhone18,x/19,x)**. The\r\n  42-bit/MTE beta-4 ANE-direct + persistent bulk path, aperture branch, MTE tag\r\n  preservation, H18 freeze-pointer repair, bulk restorePending and blocked\r\n  writes were verified by static/offline review and compile only, not on\r\n  device.\r\n- Forced `-terminusdirect` on 24A435 (39-bit redirect) reached\r\n  `direct=1 bulk=0 carrier=ane-direct` but the test process ended with\r\n  signal 9; treat forced direct on 39-bit as experimental. Default 39-bit and\r\n  forced `-terminusbulk` passed.\r\n- H13/24A446 pre-init benign KASLR helper still uses its existing path; clone\r\n  transport is wired for the runtime/classic path and profile-driven.\r\n\r\n## SHA-256\r\n`09ba09d4851863244eb30cf246d33254373c2d0b7b399775c820b31c45de06c2  lara-f2.ipa`",
+      "iconURL": "https://pic2.ziyuan.wang/user/sakura/2026/12/lara_cdfe1eb55ef41.webp",
+      "version": "2.0.3",
+      "versionDate": "2026-12-28T20:04:25Z",
+      "versionDescription": "# v2.0.3-terminus — hybrid smart port (audit 190)\r\n\r\nOff-main prerelease on `terminus-only` (main/release untouched).\r\n\r\n## What changed\r\n\r\n### 39-bit classic path restored (lara main v1.1.3 proven primitive)\r\n- Restored F2 sel0/23-op templates + profile-driven socket carrier + H12/H13\r\n  clone transport (`f2leak_tpl*.hwx`, `leak23*.hwx`, `terminus_backend.*`).\r\n- Clone architecture is profile-driven (`clone_architecture` preferred, subtype\r\n  fallback); direct remains preferred when available.\r\n- Terminus runtime is reserved for 42-bit/MTE and explicit\r\n  `-terminusdirect` / `-terminusbulk` on 39-bit.\r\n\r\n### 42-bit/MTE path — Cyanide-terminus beta-4 policy + selected beta-5 fixes\r\n- Default is ANE-direct with a persistent acknowledged bulk session kept open\r\n  for the session (no close-after-init). Socket carrier is opt-in\r\n  (`-terminussocket`) only, and `socket_compatible=false` is accepted.\r\n- Kept safe beta-5 fixes: 42-bit MTE tag preservation, H18 freeze-pointer MTE\r\n  repair, S9 carrier proof, live RemoteCall layout resolver, XNU\r\n  exception-handler teardown / machine-flag restore.\r\n- Audit 190 P0/P1: aperture `0xfffffd...` accepted only on 42-bit while the\r\n  39-bit band is rejected on 42-bit; bulk `restorePending` state retains the\r\n  context until both caches verify restored; bounded cleanup ordering restores\r\n  socket queue/close before ANE drain; template catalog hash cached;\r\n  `-terminusdirect`/`-terminusbulk` wired; no-readback/blocked exact writes\r\n  (`kwrite64_exact_noreadback`/`kwrite64_exact_blocked`,\r\n  `tr_write64_exact_noreadback`/`tr_write64_exact_blocked`) wired into\r\n  RemoteCall TRO/mutex/guard/AST handoffs; exact-write scratch deferred on\r\n  socket paths; MTE selftest read-only safe mode; dead legacy Duo overlay\r\n  files (`terminus_remote_call.*`, `terminus_worker_io.*`, `terminus_stub.h`)\r\n  removed.\r\n- `laramgr.swift`: foreground resume always routed off-main via\r\n  `resumeAfterBackground()`/`cleanupQueue`; background suspend restores the\r\n  socket queue first with a bounded ANE drain (3s).\r\n\r\n## Verification (24A435, iPhone17,5, 39-bit, non-MTE)\r\n\r\nDefault 39-bit classic path (`-slideclear -lifetest -lifetestnsbar -terminusselftest`):\r\n- cold pin 1469 ms, proc anchor 41 ms, init 1885 ms, socket carrier active,\r\n  queue_restored=1, selftest rc=0, RemoteCall getpid=529, NSBar apply/update/stop\r\n  1/1/1, no panic, exit 0.\r\n- clone transport available `subtype=9 arch=h17 token=h17g (direct preferred)`;\r\n  native templates `f2leak_tpl/leak23` selected.\r\n\r\nForced `-terminusbulk` (ANE-direct + persistent bulk on 24A435):\r\n- runtime direct=1 bulk=1 carrier=ane-direct, selftest rc=0, libkrw selftest\r\n  rc=0, lifecycle foreground resume off-main preserved context, exit 0.\r\n\r\n## Caveats / not verified on hardware\r\n- **No 42-bit/MTE hardware available (A19 Pro / iPhone18,x/19,x)**. The\r\n  42-bit/MTE beta-4 ANE-direct + persistent bulk path, aperture branch, MTE tag\r\n  preservation, H18 freeze-pointer repair, bulk restorePending and blocked\r\n  writes were verified by static/offline review and compile only, not on\r\n  device.\r\n- Forced `-terminusdirect` on 24A435 (39-bit redirect) reached\r\n  `direct=1 bulk=0 carrier=ane-direct` but the test process ended with\r\n  signal 9; treat forced direct on 39-bit as experimental. Default 39-bit and\r\n  forced `-terminusbulk` passed.\r\n- H13/24A446 pre-init benign KASLR helper still uses its existing path; clone\r\n  transport is wired for the runtime/classic path and profile-driven.\r\n\r\n## SHA-256\r\n`09ba09d4851863244eb30cf246d33254373c2d0b7b399775c820b31c45de06c2  lara-f2.ipa`",
+      "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v2.0.3-terminus/lara-f2.ipa",
+      "size": 15665715,
+      "versions": [
+        {
+          "version": "2.0.3",
+          "date": "2026-12-28T20:04:25Z",
+          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v2.0.3-terminus/lara-f2.ipa",
+          "size": 15665715,
+          "localizedDescription": "# v2.0.3-terminus — hybrid smart port (audit 190)\r\n\r\nOff-main prerelease on `terminus-only` (main/release untouched).\r\n\r\n## What changed\r\n\r\n### 39-bit classic path restored (lara main v1.1.3 proven primitive)\r\n- Restored F2 sel0/23-op templates + profile-driven socket carrier + H12/H13\r\n  clone transport (`f2leak_tpl*.hwx`, `leak23*.hwx`, `terminus_backend.*`).\r\n- Clone architecture is profile-driven (`clone_architecture` preferred, subtype\r\n  fallback); direct remains preferred when available.\r\n- Terminus runtime is reserved for 42-bit/MTE and explicit\r\n  `-terminusdirect` / `-terminusbulk` on 39-bit.\r\n\r\n### 42-bit/MTE path — Cyanide-terminus beta-4 policy + selected beta-5 fixes\r\n- Default is ANE-direct with a persistent acknowledged bulk session kept open\r\n  for the session (no close-after-init). Socket carrier is opt-in\r\n  (`-terminussocket`) only, and `socket_compatible=false` is accepted.\r\n- Kept safe beta-5 fixes: 42-bit MTE tag preservation, H18 freeze-pointer MTE\r\n  repair, S9 carrier proof, live RemoteCall layout resolver, XNU\r\n  exception-handler teardown / machine-flag restore.\r\n- Audit 190 P0/P1: aperture `0xfffffd...` accepted only on 42-bit while the\r\n  39-bit band is rejected on 42-bit; bulk `restorePending` state retains the\r\n  context until both caches verify restored; bounded cleanup ordering restores\r\n  socket queue/close before ANE drain; template catalog hash cached;\r\n  `-terminusdirect`/`-terminusbulk` wired; no-readback/blocked exact writes\r\n  (`kwrite64_exact_noreadback`/`kwrite64_exact_blocked`,\r\n  `tr_write64_exact_noreadback`/`tr_write64_exact_blocked`) wired into\r\n  RemoteCall TRO/mutex/guard/AST handoffs; exact-write scratch deferred on\r\n  socket paths; MTE selftest read-only safe mode; dead legacy Duo overlay\r\n  files (`terminus_remote_call.*`, `terminus_worker_io.*`, `terminus_stub.h`)\r\n  removed.\r\n- `laramgr.swift`: foreground resume always routed off-main via\r\n  `resumeAfterBackground()`/`cleanupQueue`; background suspend restores the\r\n  socket queue first with a bounded ANE drain (3s).\r\n\r\n## Verification (24A435, iPhone17,5, 39-bit, non-MTE)\r\n\r\nDefault 39-bit classic path (`-slideclear -lifetest -lifetestnsbar -terminusselftest`):\r\n- cold pin 1469 ms, proc anchor 41 ms, init 1885 ms, socket carrier active,\r\n  queue_restored=1, selftest rc=0, RemoteCall getpid=529, NSBar apply/update/stop\r\n  1/1/1, no panic, exit 0.\r\n- clone transport available `subtype=9 arch=h17 token=h17g (direct preferred)`;\r\n  native templates `f2leak_tpl/leak23` selected.\r\n\r\nForced `-terminusbulk` (ANE-direct + persistent bulk on 24A435):\r\n- runtime direct=1 bulk=1 carrier=ane-direct, selftest rc=0, libkrw selftest\r\n  rc=0, lifecycle foreground resume off-main preserved context, exit 0.\r\n\r\n## Caveats / not verified on hardware\r\n- **No 42-bit/MTE hardware available (A19 Pro / iPhone18,x/19,x)**. The\r\n  42-bit/MTE beta-4 ANE-direct + persistent bulk path, aperture branch, MTE tag\r\n  preservation, H18 freeze-pointer repair, bulk restorePending and blocked\r\n  writes were verified by static/offline review and compile only, not on\r\n  device.\r\n- Forced `-terminusdirect` on 24A435 (39-bit redirect) reached\r\n  `direct=1 bulk=0 carrier=ane-direct` but the test process ended with\r\n  signal 9; treat forced direct on 39-bit as experimental. Default 39-bit and\r\n  forced `-terminusbulk` passed.\r\n- H13/24A446 pre-init benign KASLR helper still uses its existing path; clone\r\n  transport is wired for the runtime/classic path and profile-driven.\r\n\r\n## SHA-256\r\n`09ba09d4851863244eb30cf246d33254373c2d0b7b399775c820b31c45de06c2  lara-f2.ipa`"
+        }
+      ]
+    },
+    {
+      "name": "3uFPSync-iOS",
+      "bundleIdentifier": "com.sociart.fpsync",
+      "developerName": "soci-art",
+      "subtitle": "3u 授权同步工具",
+      "localizedDescription": "简体中文 | [English](https://github.com/soci-art/3uFPSync-iOS/blob/main/docs/RELEASE-1.0.9.en.md)\n\n> [!WARNING]\n> **iOS 15/16 的 classic 首次授权、TLS ATC、安装取消/进度尚未真机验证。**\n> 遇到问题请及时提交到仓库 issues：https://github.com/soci-art/3uFPSync-iOS/issues\n\n# 3uFPSync-iOS v1.0.9\n\n## 修复内容\n\n- 修复上传安装包中途卡住（常见于进度 80% 附近）的问题\n- 修复取消安装时显示「写入失败」的问题，改为「已取消」\n- 修复连接已断开时 staging 清理误报「文件已由系统清理」的问题\n\n## 兼容性\n\n- 最低系统：iOS 15.0\n- iOS 15/16：classic 回环路径\n- iOS 17/18/26/27：RSD/RemotePairing\n- 无线配对：iOS 27\n\n## 已知限制\n\n- 内置回环需要签名带 NetworkExtension 权限；无权限时使用 LocalDevVPN 或外部回环\n- 其他账户加密的 IPA 需要填写源 FairPlay 凭证\n- aid 路线已移除\n- 若上传仍中断，续传 3 次仍失败会报错，重试即可",
+      "iconURL": "https://pic2.ziyuan.wang/user/sakura/2026/12/icon_fb250cdb395e3.webp",
+      "version": "1.0.9",
+      "versionDate": "2026-12-28T17:03:14Z",
+      "versionDescription": "简体中文 | [English](https://github.com/soci-art/3uFPSync-iOS/blob/main/docs/RELEASE-1.0.9.en.md)\n\n> [!WARNING]\n> **iOS 15/16 的 classic 首次授权、TLS ATC、安装取消/进度尚未真机验证。**\n> 遇到问题请及时提交到仓库 issues：https://github.com/soci-art/3uFPSync-iOS/issues\n\n# 3uFPSync-iOS v1.0.9\n\n## 修复内容\n\n- 修复上传安装包中途卡住（常见于进度 80% 附近）的问题\n- 修复取消安装时显示「写入失败」的问题，改为「已取消」\n- 修复连接已断开时 staging 清理误报「文件已由系统清理」的问题\n\n## 兼容性\n\n- 最低系统：iOS 15.0\n- iOS 15/16：classic 回环路径\n- iOS 17/18/26/27：RSD/RemotePairing\n- 无线配对：iOS 27\n\n## 已知限制\n\n- 内置回环需要签名带 NetworkExtension 权限；无权限时使用 LocalDevVPN 或外部回环\n- 其他账户加密的 IPA 需要填写源 FairPlay 凭证\n- aid 路线已移除\n- 若上传仍中断，续传 3 次仍失败会报错，重试即可",
+      "downloadURL": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.0.9/3uFPSync-iOS-1.0.9-unsigned.ipa",
+      "size": 9883592,
+      "versions": [
+        {
+          "version": "1.0.9",
+          "date": "2026-12-28T17:03:14Z",
+          "downloadURL": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.0.9/3uFPSync-iOS-1.0.9-unsigned.ipa",
+          "size": 9883592,
+          "localizedDescription": "简体中文 | [English](https://github.com/soci-art/3uFPSync-iOS/blob/main/docs/RELEASE-1.0.9.en.md)\n\n> [!WARNING]\n> **iOS 15/16 的 classic 首次授权、TLS ATC、安装取消/进度尚未真机验证。**\n> 遇到问题请及时提交到仓库 issues：https://github.com/soci-art/3uFPSync-iOS/issues\n\n# 3uFPSync-iOS v1.0.9\n\n## 修复内容\n\n- 修复上传安装包中途卡住（常见于进度 80% 附近）的问题\n- 修复取消安装时显示「写入失败」的问题，改为「已取消」\n- 修复连接已断开时 staging 清理误报「文件已由系统清理」的问题\n\n## 兼容性\n\n- 最低系统：iOS 15.0\n- iOS 15/16：classic 回环路径\n- iOS 17/18/26/27：RSD/RemotePairing\n- 无线配对：iOS 27\n\n## 已知限制\n\n- 内置回环需要签名带 NetworkExtension 权限；无权限时使用 LocalDevVPN 或外部回环\n- 其他账户加密的 IPA 需要填写源 FairPlay 凭证\n- aid 路线已移除\n- 若上传仍中断，续传 3 次仍失败会报错，重试即可"
+        }
+      ]
+    },
+    {
+      "name": "GlassKing",
+      "bundleIdentifier": "com.talltze.glassking",
+      "developerName": "talltze",
+      "subtitle": "GlassKing",
+      "localizedDescription": "## 更新亮点（v1.2.2 · Build 5）\r\n\r\n### 1. 系统页 `SpringBoard` 写权限真实探测与透明反馈\r\n- **无损权限探测**：自动探测 `com.apple.springboard.plist` 实际写入权限。在沙盒 / `hotd0g` 环境下遇到 `EPERM` 只读限制时，顶部清晰显示 **`沙盒只读`** 徽章与说明提示，所有仅由 SpringBoard 读取的 `SB*` 选项自动标注 **`需无沙盒`** 并禁用，避免“日志显示写入成功但重启无效”的误导；无沙盒 / TrollStore 环境自动显示 **`SpringBoard 可写`** 并解锁全部选项。\r\n- **底层写入与缓存同步加固**：改为 POSIX 原地写入（保留文件 inode），配合最多 4 轮延迟回读稳态校验，同时刷新 `kCFPreferencesAnyApplication`、`\".GlobalPreferences\"` 与 `\"com.apple.springboard\"` 偏好缓存及已存在的 Managed Preferences 副本，日志逐文件如实反馈结果。\r\n- **保留全部可用项**：所有写入 `.GlobalPreferences.plist` 的开关与滑块（强制开启老 App 三键、外圈折射亮边、HDR 刺眼高光、三组悬浮玻璃光学滑块、`UISolariumForceFallback` 等）继续完整可用，并修正 `DisableSolarium` 在 iOS 27 已移除的提示说明。\r\n\r\n### 2. 新增「注销桌面（刷新 SpringBoard）」按钮\r\n- 在系统页底部操作区新增液态玻璃样式的 **`注销桌面（刷新 SpringBoard）`** 按钮，并在“应用更改”成功后提供 **`立即注销桌面`** 快捷入口。\r\n- 基于 GPL-3.0 开源项目 **NeoSpring**（`rooootdev` / `neonmodder123` / `skadz108`）实现 WebKit 软注销，附带二次确认弹窗、取消按钮与 20 秒超时兜底提示，并已在应用内致谢页与开源声明文件中补充完整署名。\r\n\r\n\r\n---\r\n\r\n## 产物校验与安装说明\r\n- **文件名**：`GlassKing.ipa`（6.70 MB / `7,022,192` 字节）\r\n- **SHA-256**：`fa4ca980a190bbc2ebc3c8c792daafb2f018008bf1bbdb4aa546c11ab517276e`\r\n- **适配系统与设备**：iOS、iPadOS 26.0 及以上\r\n- **重签提示**：使用 SideStore / LiveContainer / 个人或企业证书重签时，保持权限（Entitlements）默认留空即可。\r\n\r\n> 项目主页：https://github.com/talltze/GlassKing ｜ CoolApk主页：[@温度不迷茫](http://www.coolapk.com/u/1514409)",
+      "iconURL": "https://pic2.ziyuan.wang/user/sakura/2026/12/GlassKing_360f9e5c008de.webp",
+      "version": "1.2.2",
+      "versionDate": "2026-12-28T14:35:06Z",
+      "versionDescription": "## 更新亮点（v1.2.2 · Build 5）\r\n\r\n### 1. 系统页 `SpringBoard` 写权限真实探测与透明反馈\r\n- **无损权限探测**：自动探测 `com.apple.springboard.plist` 实际写入权限。在沙盒 / `hotd0g` 环境下遇到 `EPERM` 只读限制时，顶部清晰显示 **`沙盒只读`** 徽章与说明提示，所有仅由 SpringBoard 读取的 `SB*` 选项自动标注 **`需无沙盒`** 并禁用，避免“日志显示写入成功但重启无效”的误导；无沙盒 / TrollStore 环境自动显示 **`SpringBoard 可写`** 并解锁全部选项。\r\n- **底层写入与缓存同步加固**：改为 POSIX 原地写入（保留文件 inode），配合最多 4 轮延迟回读稳态校验，同时刷新 `kCFPreferencesAnyApplication`、`\".GlobalPreferences\"` 与 `\"com.apple.springboard\"` 偏好缓存及已存在的 Managed Preferences 副本，日志逐文件如实反馈结果。\r\n- **保留全部可用项**：所有写入 `.GlobalPreferences.plist` 的开关与滑块（强制开启老 App 三键、外圈折射亮边、HDR 刺眼高光、三组悬浮玻璃光学滑块、`UISolariumForceFallback` 等）继续完整可用，并修正 `DisableSolarium` 在 iOS 27 已移除的提示说明。\r\n\r\n### 2. 新增「注销桌面（刷新 SpringBoard）」按钮\r\n- 在系统页底部操作区新增液态玻璃样式的 **`注销桌面（刷新 SpringBoard）`** 按钮，并在“应用更改”成功后提供 **`立即注销桌面`** 快捷入口。\r\n- 基于 GPL-3.0 开源项目 **NeoSpring**（`rooootdev` / `neonmodder123` / `skadz108`）实现 WebKit 软注销，附带二次确认弹窗、取消按钮与 20 秒超时兜底提示，并已在应用内致谢页与开源声明文件中补充完整署名。\r\n\r\n\r\n---\r\n\r\n## 产物校验与安装说明\r\n- **文件名**：`GlassKing.ipa`（6.70 MB / `7,022,192` 字节）\r\n- **SHA-256**：`fa4ca980a190bbc2ebc3c8c792daafb2f018008bf1bbdb4aa546c11ab517276e`\r\n- **适配系统与设备**：iOS、iPadOS 26.0 及以上\r\n- **重签提示**：使用 SideStore / LiveContainer / 个人或企业证书重签时，保持权限（Entitlements）默认留空即可。\r\n\r\n> 项目主页：https://github.com/talltze/GlassKing ｜ CoolApk主页：[@温度不迷茫](http://www.coolapk.com/u/1514409)",
+      "downloadURL": "https://github.com/talltze/GlassKing/releases/download/v1.2.2/GlassKing.ipa",
+      "size": 7022192,
+      "versions": [
+        {
+          "version": "1.2.2",
+          "date": "2026-12-28T14:35:06Z",
+          "downloadURL": "https://github.com/talltze/GlassKing/releases/download/v1.2.2/GlassKing.ipa",
+          "size": 7022192,
+          "localizedDescription": "## 更新亮点（v1.2.2 · Build 5）\r\n\r\n### 1. 系统页 `SpringBoard` 写权限真实探测与透明反馈\r\n- **无损权限探测**：自动探测 `com.apple.springboard.plist` 实际写入权限。在沙盒 / `hotd0g` 环境下遇到 `EPERM` 只读限制时，顶部清晰显示 **`沙盒只读`** 徽章与说明提示，所有仅由 SpringBoard 读取的 `SB*` 选项自动标注 **`需无沙盒`** 并禁用，避免“日志显示写入成功但重启无效”的误导；无沙盒 / TrollStore 环境自动显示 **`SpringBoard 可写`** 并解锁全部选项。\r\n- **底层写入与缓存同步加固**：改为 POSIX 原地写入（保留文件 inode），配合最多 4 轮延迟回读稳态校验，同时刷新 `kCFPreferencesAnyApplication`、`\".GlobalPreferences\"` 与 `\"com.apple.springboard\"` 偏好缓存及已存在的 Managed Preferences 副本，日志逐文件如实反馈结果。\r\n- **保留全部可用项**：所有写入 `.GlobalPreferences.plist` 的开关与滑块（强制开启老 App 三键、外圈折射亮边、HDR 刺眼高光、三组悬浮玻璃光学滑块、`UISolariumForceFallback` 等）继续完整可用，并修正 `DisableSolarium` 在 iOS 27 已移除的提示说明。\r\n\r\n### 2. 新增「注销桌面（刷新 SpringBoard）」按钮\r\n- 在系统页底部操作区新增液态玻璃样式的 **`注销桌面（刷新 SpringBoard）`** 按钮，并在“应用更改”成功后提供 **`立即注销桌面`** 快捷入口。\r\n- 基于 GPL-3.0 开源项目 **NeoSpring**（`rooootdev` / `neonmodder123` / `skadz108`）实现 WebKit 软注销，附带二次确认弹窗、取消按钮与 20 秒超时兜底提示，并已在应用内致谢页与开源声明文件中补充完整署名。\r\n\r\n\r\n---\r\n\r\n## 产物校验与安装说明\r\n- **文件名**：`GlassKing.ipa`（6.70 MB / `7,022,192` 字节）\r\n- **SHA-256**：`fa4ca980a190bbc2ebc3c8c792daafb2f018008bf1bbdb4aa546c11ab517276e`\r\n- **适配系统与设备**：iOS、iPadOS 26.0 及以上\r\n- **重签提示**：使用 SideStore / LiveContainer / 个人或企业证书重签时，保持权限（Entitlements）默认留空即可。\r\n\r\n> 项目主页：https://github.com/talltze/GlassKing ｜ CoolApk主页：[@温度不迷茫](http://www.coolapk.com/u/1514409)"
+        }
+      ]
+    },
+    {
+      "name": "Awe",
+      "bundleIdentifier": "com.huami.awe",
       "developerName": "huami1314",
-      "subtitle": "虚拟定位工具",
-      "localizedDescription": "基于 **CVE-2026-114015** 的 gs-loc MITM 下发本机定位：`locationd` 读到的 `isSimulatedBySoftware` 与 `isProducedByAccessory` **都是 `false`**，不会被判定为模拟定位。\n\n**支持版本**：iOS / iPadOS **26.0 – 27.3**\n**27.3.1 已修复**该漏洞，升级后不可用（18.7.13 / 17.7.12 之后同理）。iOS 26.x 没有单独修复版本，整条均未修复。\n\n上游项目：[wloc-ios](https://github.com/ios151/wloc-ios-source)\n\n> 本机隧道依赖 Network Extension 权限，需用具备该权限的证书签名安装。仅限你自己拥有并控制的设备。",
-      "iconURL": "https://pic2.ziyuan.wang/user/sakura/2026/12/wloc-icon_517b8ea7cdd28.webp",
-      "version": "1.4",
-      "versionDate": "2026-12-22T22:00:34Z",
-      "versionDescription": "基于 **CVE-2026-114015** 的 gs-loc MITM 下发本机定位：`locationd` 读到的 `isSimulatedBySoftware` 与 `isProducedByAccessory` **都是 `false`**，不会被判定为模拟定位。\n\n**支持版本**：iOS / iPadOS **26.0 – 27.3**\n**27.3.1 已修复**该漏洞，升级后不可用（18.7.13 / 17.7.12 之后同理）。iOS 26.x 没有单独修复版本，整条均未修复。\n\n上游项目：[wloc-ios](https://github.com/ios151/wloc-ios-source)\n\n> 本机隧道依赖 Network Extension 权限，需用具备该权限的证书签名安装。仅限你自己拥有并控制的设备。",
-      "downloadURL": "https://github.com/huami1314/mloc/releases/download/v1.4/MLoc.ipa",
-      "size": 4095886,
+      "subtitle": "Awe",
+      "localizedDescription": "- 修复：iPhone Duo 横过来布局错乱、被锁在竖屏\n- 修复：iPad 离开视频页会被转回竖屏\n- 修复：横屏全屏时点画面不能暂停和继续，长按倍速、上下滑切换也没反应\n- 优化：横屏时进度条在暂停和倍速时才出来，继续播放就渐隐，不再突然闪一下\n- 优化：转屏时画面跟着一起放大，不再跳一下",
+      "iconURL": "https://pic2.ziyuan.wang/user/sakura/2026/12/aweicon_feec18ec44534.webp",
+      "version": "1.1.2",
+      "versionDate": "2026-12-28T13:51:04Z",
+      "versionDescription": "- 修复：iPhone Duo 横过来布局错乱、被锁在竖屏\n- 修复：iPad 离开视频页会被转回竖屏\n- 修复：横屏全屏时点画面不能暂停和继续，长按倍速、上下滑切换也没反应\n- 优化：横屏时进度条在暂停和倍速时才出来，继续播放就渐隐，不再突然闪一下\n- 优化：转屏时画面跟着一起放大，不再跳一下",
+      "downloadURL": "https://github.com/huami1314/Awe/releases/download/v1.1.2/Awe.ipa",
+      "size": 8297361,
       "versions": [
         {
-          "version": "1.4",
-          "date": "2026-12-22T22:00:34Z",
-          "downloadURL": "https://github.com/huami1314/mloc/releases/download/v1.4/MLoc.ipa",
-          "size": 4095886,
-          "localizedDescription": "基于 **CVE-2026-114015** 的 gs-loc MITM 下发本机定位：`locationd` 读到的 `isSimulatedBySoftware` 与 `isProducedByAccessory` **都是 `false`**，不会被判定为模拟定位。\n\n**支持版本**：iOS / iPadOS **26.0 – 27.3**\n**27.3.1 已修复**该漏洞，升级后不可用（18.7.13 / 17.7.12 之后同理）。iOS 26.x 没有单独修复版本，整条均未修复。\n\n上游项目：[wloc-ios](https://github.com/ios151/wloc-ios-source)\n\n> 本机隧道依赖 Network Extension 权限，需用具备该权限的证书签名安装。仅限你自己拥有并控制的设备。"
+          "version": "1.1.2",
+          "date": "2026-12-28T13:51:04Z",
+          "downloadURL": "https://github.com/huami1314/Awe/releases/download/v1.1.2/Awe.ipa",
+          "size": 8297361,
+          "localizedDescription": "- 修复：iPhone Duo 横过来布局错乱、被锁在竖屏\n- 修复：iPad 离开视频页会被转回竖屏\n- 修复：横屏全屏时点画面不能暂停和继续，长按倍速、上下滑切换也没反应\n- 优化：横屏时进度条在暂停和倍速时才出来，继续播放就渐隐，不再突然闪一下\n- 优化：转屏时画面跟着一起放大，不再跳一下"
         }
       ]
     },
     {
-      "name": "GlassForSlabs",
-      "bundleIdentifier": "com.vct.glassforslabs",
-      "developerName": "VincentGan260",
-      "subtitle": "直板也要玻璃",
-      "localizedDescription": "v2.2 更新日志\n\n新增应用\n· 新增 Facebook：开启系统原生玻璃底栏，作用于当前安装的全部账号。\n· 新增 Instagram：可按账号选择系统原生样式或 Instagram 样式，并支持检查、开启、关闭和还原。\n· 新增 YouTube：开启播放器控制栏、迷你播放器等毛玻璃效果，首页底部导航暂不支持。\n\nTikTok\n· 恢复写入：支持 TikTok 48.3.0，同步底栏开关与启动快照，检查、开启、关闭和还原都可以使用。\n\n问题修复\n· 修复 Instagram 新版配置无法识别的问题，检查、开启、关闭和还原可正常使用。\n· 问题自查更简单：直接说明每一步怎么操作，共享证书导致无法访问时提示把 Bundle ID 改成证书对应的包名。\n· 错误报告更完整：详细检测结果和操作日志统一放进导出的错误报告。\n\n温馨提示：可直接覆盖安装，无需卸载，本机备份会保留。重签时保持默认设置，操作前请先完全退出目标应用。小红书仅支持 iOS 27.1 及以上系统，效果失效后重新开启一次即可。本工具免费开源发布，严禁倒卖。",
-      "iconURL": "https://pic2.ziyuan.wang/user/sakura/2026/12/GlassForSlabs_39f75c84d6dd4.png",
-      "version": "2.2",
-      "versionDate": "2026-12-23T07:21:46Z",
-      "versionDescription": "v2.2 更新日志\n\n新增应用\n· 新增 Facebook：开启系统原生玻璃底栏，作用于当前安装的全部账号。\n· 新增 Instagram：可按账号选择系统原生样式或 Instagram 样式，并支持检查、开启、关闭和还原。\n· 新增 YouTube：开启播放器控制栏、迷你播放器等毛玻璃效果，首页底部导航暂不支持。\n\nTikTok\n· 恢复写入：支持 TikTok 48.3.0，同步底栏开关与启动快照，检查、开启、关闭和还原都可以使用。\n\n问题修复\n· 修复 Instagram 新版配置无法识别的问题，检查、开启、关闭和还原可正常使用。\n· 问题自查更简单：直接说明每一步怎么操作，共享证书导致无法访问时提示把 Bundle ID 改成证书对应的包名。\n· 错误报告更完整：详细检测结果和操作日志统一放进导出的错误报告。\n\n温馨提示：可直接覆盖安装，无需卸载，本机备份会保留。重签时保持默认设置，操作前请先完全退出目标应用。小红书仅支持 iOS 27.1 及以上系统，效果失效后重新开启一次即可。本工具免费开源发布，严禁倒卖。",
-      "downloadURL": "https://github.com/VincentGan260/GlassForSlabs/releases/download/v2.2/GlassForSlabs_2.2.ipa",
-      "size": 8179061,
+      "name": "FilzaJailed27",
+      "bundleIdentifier": "com.34306.filza5",
+      "developerName": "34306",
+      "subtitle": "Filza 文件管理器",
+      "localizedDescription": "**New kernel engine**\n- The iOS 27.0 – 27.2.1 path now uses the Terminus engine as published upstream on 2026-12-27 (814da9c). It works out the kernel and model layout on the device instead of from a table of devices, has models for more Neural Engine generations (A14 among them), and on iPhones with A13 – A18 it switches to a socket-based read/write after set-up, which does not need the Neural Engine for each operation.\n- A kernelcache that an earlier version downloaded is reused; nothing is downloaded again.\n\n**App bundles**\n- Writing into `/var/containers/Bundle/Application/...` is enabled on every device where the new engine writes in one step or through zero only. That now includes A13 – A18 on all supported versions (they were off in 3.7.3). It is still refused, with a message, where the write is not known to be clean.\n\n**Tested**\n- iPad Pro M5, iOS 27.0: sandbox tokens, ownership of root-owned folders (and handing them back), paste and move into an app bundle, the name window closing again.\n- **Not tested by me: any iPhone.** The socket path (A13 – A18) and the A14 models come from upstream and have not run on my devices with this build. If 3.8 fails where 3.7.3 worked, please open an issue with the log and go back to 3.7.3.\n\nDo not close Filza while it is working on a protected folder (a second or two after a paste or delete there): an interrupted kernel session can hang the next one until a reboot, and on A13 – A18 it can restart the phone.",
+      "iconURL": "https://pic2.ziyuan.wang/user/sakura/2026/12/doc_iconfz_320_c258d62223f55.webp",
+      "version": "5.0.1",
+      "versionDate": "2026-12-28T12:06:57Z",
+      "versionDescription": "**New kernel engine**\n- The iOS 27.0 – 27.2.1 path now uses the Terminus engine as published upstream on 2026-12-27 (814da9c). It works out the kernel and model layout on the device instead of from a table of devices, has models for more Neural Engine generations (A14 among them), and on iPhones with A13 – A18 it switches to a socket-based read/write after set-up, which does not need the Neural Engine for each operation.\n- A kernelcache that an earlier version downloaded is reused; nothing is downloaded again.\n\n**App bundles**\n- Writing into `/var/containers/Bundle/Application/...` is enabled on every device where the new engine writes in one step or through zero only. That now includes A13 – A18 on all supported versions (they were off in 3.7.3). It is still refused, with a message, where the write is not known to be clean.\n\n**Tested**\n- iPad Pro M5, iOS 27.0: sandbox tokens, ownership of root-owned folders (and handing them back), paste and move into an app bundle, the name window closing again.\n- **Not tested by me: any iPhone.** The socket path (A13 – A18) and the A14 models come from upstream and have not run on my devices with this build. If 3.8 fails where 3.7.3 worked, please open an issue with the log and go back to 3.7.3.\n\nDo not close Filza while it is working on a protected folder (a second or two after a paste or delete there): an interrupted kernel session can hang the next one until a reboot, and on A13 – A18 it can restart the phone.",
+      "downloadURL": "https://github.com/34306/FilzaJailed27/releases/download/3.8/FilzaJailed27.ipa",
+      "size": 21285184,
       "versions": [
         {
-          "version": "2.2",
-          "date": "2026-12-23T07:21:46Z",
-          "downloadURL": "https://github.com/VincentGan260/GlassForSlabs/releases/download/v2.2/GlassForSlabs_2.2.ipa",
-          "size": 8179061,
-          "localizedDescription": "v2.2 更新日志\n\n新增应用\n· 新增 Facebook：开启系统原生玻璃底栏，作用于当前安装的全部账号。\n· 新增 Instagram：可按账号选择系统原生样式或 Instagram 样式，并支持检查、开启、关闭和还原。\n· 新增 YouTube：开启播放器控制栏、迷你播放器等毛玻璃效果，首页底部导航暂不支持。\n\nTikTok\n· 恢复写入：支持 TikTok 48.3.0，同步底栏开关与启动快照，检查、开启、关闭和还原都可以使用。\n\n问题修复\n· 修复 Instagram 新版配置无法识别的问题，检查、开启、关闭和还原可正常使用。\n· 问题自查更简单：直接说明每一步怎么操作，共享证书导致无法访问时提示把 Bundle ID 改成证书对应的包名。\n· 错误报告更完整：详细检测结果和操作日志统一放进导出的错误报告。\n\n温馨提示：可直接覆盖安装，无需卸载，本机备份会保留。重签时保持默认设置，操作前请先完全退出目标应用。小红书仅支持 iOS 27.1 及以上系统，效果失效后重新开启一次即可。本工具免费开源发布，严禁倒卖。"
+          "version": "5.0.1",
+          "date": "2026-12-28T12:06:57Z",
+          "downloadURL": "https://github.com/34306/FilzaJailed27/releases/download/3.8/FilzaJailed27.ipa",
+          "size": 21285184,
+          "localizedDescription": "**New kernel engine**\n- The iOS 27.0 – 27.2.1 path now uses the Terminus engine as published upstream on 2026-12-27 (814da9c). It works out the kernel and model layout on the device instead of from a table of devices, has models for more Neural Engine generations (A14 among them), and on iPhones with A13 – A18 it switches to a socket-based read/write after set-up, which does not need the Neural Engine for each operation.\n- A kernelcache that an earlier version downloaded is reused; nothing is downloaded again.\n\n**App bundles**\n- Writing into `/var/containers/Bundle/Application/...` is enabled on every device where the new engine writes in one step or through zero only. That now includes A13 – A18 on all supported versions (they were off in 3.7.3). It is still refused, with a message, where the write is not known to be clean.\n\n**Tested**\n- iPad Pro M5, iOS 27.0: sandbox tokens, ownership of root-owned folders (and handing them back), paste and move into an app bundle, the name window closing again.\n- **Not tested by me: any iPhone.** The socket path (A13 – A18) and the A14 models come from upstream and have not run on my devices with this build. If 3.8 fails where 3.7.3 worked, please open an issue with the log and go back to 3.7.3.\n\nDo not close Filza while it is working on a protected folder (a second or two after a paste or delete there): an interrupted kernel session can hang the next one until a reboot, and on A13 – A18 it can restart the phone."
         }
       ]
     },
     {
-      "name": "placard",
-      "bundleIdentifier": "me.ssus.placard",
-      "developerName": "LinkPass888",
-      "subtitle": "Placard",
-      "localizedDescription": "相对上游 frs0n/placard v2.0.3 的改动：\n\n- 新增 hotd0g 漏洞后端，与 worse_query 二选一，首页齿轮进入设置切换\n- 支持导入 blobswap 的 hotd0g 令牌（粘贴或剪贴板），已覆盖路径可跳过 hotd0g 链路\n- 软件支持版本：iOS/iPadOS 18.0 – 27.3（hotd0g 15.0 – 27.3，worse_query 26.0 – 27.2）\n\n---\n\nChanges relative to upstream frs0n/placard v2.0.3:\n\n- Added the hotd0g backend alongside worse_query, switchable in Settings from the home gear\n- Import blobswap hotd0g tokens (paste or clipboard) to skip the hotd0g chain on covered paths\n- Supported versions: iOS/iPadOS 18.0 – 27.3 (hotd0g 15.0 – 27.3, worse_query 26.0 – 27.2)",
-      "iconURL": "https://pic2.ziyuan.wang/user/sakura/2026/12/app-icon_55c7e6ca5a8c4.webp",
-      "version": "2.1.0",
-      "versionDate": "2026-12-17T08:21:38Z",
-      "versionDescription": "相对上游 frs0n/placard v2.0.3 的改动：\n\n- 新增 hotd0g 漏洞后端，与 worse_query 二选一，首页齿轮进入设置切换\n- 支持导入 blobswap 的 hotd0g 令牌（粘贴或剪贴板），已覆盖路径可跳过 hotd0g 链路\n- 软件支持版本：iOS/iPadOS 18.0 – 27.3（hotd0g 15.0 – 27.3，worse_query 26.0 – 27.2）\n\n---\n\nChanges relative to upstream frs0n/placard v2.0.3:\n\n- Added the hotd0g backend alongside worse_query, switchable in Settings from the home gear\n- Import blobswap hotd0g tokens (paste or clipboard) to skip the hotd0g chain on covered paths\n- Supported versions: iOS/iPadOS 18.0 – 27.3 (hotd0g 15.0 – 27.3, worse_query 26.0 – 27.2)",
-      "downloadURL": "https://github.com/LinkPass888/placard/releases/download/v2.1.0/placard-v2.1.0-unsigned.ipa",
-      "size": 4168095,
+      "name": "SideInstaller",
+      "bundleIdentifier": "com.frizzlem.sideinstaller",
+      "developerName": "FrizzleM",
+      "subtitle": "SideStore 安装工具",
+      "localizedDescription": "## v2.7.3: Sign-in gets past error -29004\n\n### Fixed\n- **Sign-in no longer stops at error -29004**, \"possible environment mismatch\". Apple turns down most new anisette identities made without a serial number, so SideInstaller now makes them with one, as iLoader does. A first sign-in takes seconds instead of minutes. If you're signed in, you stay signed in.\n- **A new SideStore installed by SideInstaller gets the same serial number**, so its own sign-in shouldn't stop there either. A SideStore you've already opened is left as it is: the [README](https://github.com/FrizzleM/SideInstaller#sign-in-stops-at-error--29004) has the steps for it.\n\n### Can't sign in to update?\nIn 2.7.2, go to **Settings › Anisette Server › Client config**, enter `C02000000000` (C02 and nine zeros) as the serial number, save, and sign in again.",
+      "iconURL": "https://pic2.ziyuan.wang/user/sakura/2026/12/favicon-192_2506f62759ffa.webp",
+      "version": "2.7.3",
+      "versionDate": "2026-12-28T11:36:44Z",
+      "versionDescription": "## v2.7.3: Sign-in gets past error -29004\n\n### Fixed\n- **Sign-in no longer stops at error -29004**, \"possible environment mismatch\". Apple turns down most new anisette identities made without a serial number, so SideInstaller now makes them with one, as iLoader does. A first sign-in takes seconds instead of minutes. If you're signed in, you stay signed in.\n- **A new SideStore installed by SideInstaller gets the same serial number**, so its own sign-in shouldn't stop there either. A SideStore you've already opened is left as it is: the [README](https://github.com/FrizzleM/SideInstaller#sign-in-stops-at-error--29004) has the steps for it.\n\n### Can't sign in to update?\nIn 2.7.2, go to **Settings › Anisette Server › Client config**, enter `C02000000000` (C02 and nine zeros) as the serial number, save, and sign in again.",
+      "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v2.7.3/SideInstaller.ipa",
+      "size": 14065473,
       "versions": [
         {
-          "version": "2.1.0",
-          "date": "2026-12-17T08:21:38Z",
-          "downloadURL": "https://github.com/LinkPass888/placard/releases/download/v2.1.0/placard-v2.1.0-unsigned.ipa",
-          "size": 4168095,
-          "localizedDescription": "相对上游 frs0n/placard v2.0.3 的改动：\n\n- 新增 hotd0g 漏洞后端，与 worse_query 二选一，首页齿轮进入设置切换\n- 支持导入 blobswap 的 hotd0g 令牌（粘贴或剪贴板），已覆盖路径可跳过 hotd0g 链路\n- 软件支持版本：iOS/iPadOS 18.0 – 27.3（hotd0g 15.0 – 27.3，worse_query 26.0 – 27.2）\n\n---\n\nChanges relative to upstream frs0n/placard v2.0.3:\n\n- Added the hotd0g backend alongside worse_query, switchable in Settings from the home gear\n- Import blobswap hotd0g tokens (paste or clipboard) to skip the hotd0g chain on covered paths\n- Supported versions: iOS/iPadOS 18.0 – 27.3 (hotd0g 15.0 – 27.3, worse_query 26.0 – 27.2)"
-        }
-      ]
-    },
-    {
-      "name": "BattLab",
-      "bundleIdentifier": "com.huami.battlab",
-      "developerName": "huami1314",
-      "subtitle": "电池遥测查看器",
-      "localizedDescription": "BattLab v0.1.2",
-      "iconURL": "https://pic2.ziyuan.wang/user/sakura/2026/12/107_cbaa925684386.png",
-      "version": "0.1.2",
-      "versionDate": "2026-12-16T08:41:41Z",
-      "versionDescription": "BattLab v0.1.2",
-      "downloadURL": "https://github.com/huami1314/BattLab/releases/download/v0.1.2/BattLab_0.1.2.ipa",
-      "size": 269082,
-      "versions": [
-        {
-          "version": "0.1.2",
-          "date": "2026-12-16T08:41:41Z",
-          "downloadURL": "https://github.com/huami1314/BattLab/releases/download/v0.1.2/BattLab_0.1.2.ipa",
-          "size": 269082,
-          "localizedDescription": "BattLab v0.1.2"
+          "version": "2.7.3",
+          "date": "2026-12-28T11:36:44Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v2.7.3/SideInstaller.ipa",
+          "size": 14065473,
+          "localizedDescription": "## v2.7.3: Sign-in gets past error -29004\n\n### Fixed\n- **Sign-in no longer stops at error -29004**, \"possible environment mismatch\". Apple turns down most new anisette identities made without a serial number, so SideInstaller now makes them with one, as iLoader does. A first sign-in takes seconds instead of minutes. If you're signed in, you stay signed in.\n- **A new SideStore installed by SideInstaller gets the same serial number**, so its own sign-in shouldn't stop there either. A SideStore you've already opened is left as it is: the [README](https://github.com/FrizzleM/SideInstaller#sign-in-stops-at-error--29004) has the steps for it.\n\n### Can't sign in to update?\nIn 2.7.2, go to **Settings › Anisette Server › Client config**, enter `C02000000000` (C02 and nine zeros) as the serial number, save, and sign in again."
         }
       ]
     },
@@ -180,28 +180,6 @@
       ]
     },
     {
-      "name": "AirBeep",
-      "bundleIdentifier": "com.linkpass888.airbeep",
-      "developerName": "LinkPass888",
-      "subtitle": "系统提示音控制",
-      "localizedDescription": "## [3.0.8] - 2026-12-15\n\n### English / Fixed\n- **Silencing no longer fails when a tone file is missing.** On some iOS 27\n  devices StopDisclosure.caf is absent or replaced by a folder; AirBeep now\n  skips unreadable optional files instead of failing and rolling back.\n\n### English / Changed\n- **iCloud Drive hint restored.** AirBeep still needs iCloud Drive. When the\n  tone files cannot be reached, the home screen again tells you to turn on\n  iCloud Drive for the Files app, and the note below the switches is back.\n- **Signature warning shows once.** The alert about a certificate\n  application-identifier that does not match the bundle id now appears on\n  first launch after install only, not every time the app opens.\n- Lock confirmation title unified to \"Lock cache\"; Chinese copy spacing fixed.\n\n---\n\n### 中文 / 修复\n- **提示音文件缺失时静音不再失败。** 部分 iOS 27 设备上 StopDisclosure.caf\n  缺失或被换成目录，AirBeep 现在会跳过读不到的可选文件，不再静音失败回滚。\n\n### 中文 / 变更\n- **恢复 iCloud 云盘提示。** AirBeep 仍需要开启 iCloud 云盘。无法访问提示音\n  文件时，首页会重新提示开启「文件」App 的 iCloud 云盘，开关下方的提醒也已恢复。\n- **签名提醒只弹一次。** 证书 application-identifier 与 bundle id 不一致的弹窗，\n  改为安装后首次打开时提示，不再每次打开都弹。\n- 锁定弹窗标题统一为「锁定缓存」，证书提示中文加空格。\n\n---\n\n**Requirements / 系统要求**：iOS/iPadOS 26.0 – 27.3 RC（之后的版本未经测试，但不拦截 / later versions untested, not blocked）；需开启 iCloud 云盘 / iCloud Drive required。",
-      "iconURL": "https://pic2.ziyuan.wang/user/sakura/2026/12/AppIcon76x76@2x~ipad (3)_10d8718d79c70.png",
-      "version": "3.0.8",
-      "versionDate": "2026-12-15T01:37:36Z",
-      "versionDescription": "## [3.0.8] - 2026-12-15\n\n### English / Fixed\n- **Silencing no longer fails when a tone file is missing.** On some iOS 27\n  devices StopDisclosure.caf is absent or replaced by a folder; AirBeep now\n  skips unreadable optional files instead of failing and rolling back.\n\n### English / Changed\n- **iCloud Drive hint restored.** AirBeep still needs iCloud Drive. When the\n  tone files cannot be reached, the home screen again tells you to turn on\n  iCloud Drive for the Files app, and the note below the switches is back.\n- **Signature warning shows once.** The alert about a certificate\n  application-identifier that does not match the bundle id now appears on\n  first launch after install only, not every time the app opens.\n- Lock confirmation title unified to \"Lock cache\"; Chinese copy spacing fixed.\n\n---\n\n### 中文 / 修复\n- **提示音文件缺失时静音不再失败。** 部分 iOS 27 设备上 StopDisclosure.caf\n  缺失或被换成目录，AirBeep 现在会跳过读不到的可选文件，不再静音失败回滚。\n\n### 中文 / 变更\n- **恢复 iCloud 云盘提示。** AirBeep 仍需要开启 iCloud 云盘。无法访问提示音\n  文件时，首页会重新提示开启「文件」App 的 iCloud 云盘，开关下方的提醒也已恢复。\n- **签名提醒只弹一次。** 证书 application-identifier 与 bundle id 不一致的弹窗，\n  改为安装后首次打开时提示，不再每次打开都弹。\n- 锁定弹窗标题统一为「锁定缓存」，证书提示中文加空格。\n\n---\n\n**Requirements / 系统要求**：iOS/iPadOS 26.0 – 27.3 RC（之后的版本未经测试，但不拦截 / later versions untested, not blocked）；需开启 iCloud 云盘 / iCloud Drive required。",
-      "downloadURL": "https://github.com/LinkPass888/AirBeep/releases/download/v3.0.8/airbeep-v3.0.8-unsigned.ipa",
-      "size": 255858,
-      "versions": [
-        {
-          "version": "3.0.8",
-          "date": "2026-12-15T01:37:36Z",
-          "downloadURL": "https://github.com/LinkPass888/AirBeep/releases/download/v3.0.8/airbeep-v3.0.8-unsigned.ipa",
-          "size": 255858,
-          "localizedDescription": "## [3.0.8] - 2026-12-15\n\n### English / Fixed\n- **Silencing no longer fails when a tone file is missing.** On some iOS 27\n  devices StopDisclosure.caf is absent or replaced by a folder; AirBeep now\n  skips unreadable optional files instead of failing and rolling back.\n\n### English / Changed\n- **iCloud Drive hint restored.** AirBeep still needs iCloud Drive. When the\n  tone files cannot be reached, the home screen again tells you to turn on\n  iCloud Drive for the Files app, and the note below the switches is back.\n- **Signature warning shows once.** The alert about a certificate\n  application-identifier that does not match the bundle id now appears on\n  first launch after install only, not every time the app opens.\n- Lock confirmation title unified to \"Lock cache\"; Chinese copy spacing fixed.\n\n---\n\n### 中文 / 修复\n- **提示音文件缺失时静音不再失败。** 部分 iOS 27 设备上 StopDisclosure.caf\n  缺失或被换成目录，AirBeep 现在会跳过读不到的可选文件，不再静音失败回滚。\n\n### 中文 / 变更\n- **恢复 iCloud 云盘提示。** AirBeep 仍需要开启 iCloud 云盘。无法访问提示音\n  文件时，首页会重新提示开启「文件」App 的 iCloud 云盘，开关下方的提醒也已恢复。\n- **签名提醒只弹一次。** 证书 application-identifier 与 bundle id 不一致的弹窗，\n  改为安装后首次打开时提示，不再每次打开都弹。\n- 锁定弹窗标题统一为「锁定缓存」，证书提示中文加空格。\n\n---\n\n**Requirements / 系统要求**：iOS/iPadOS 26.0 – 27.3 RC（之后的版本未经测试，但不拦截 / later versions untested, not blocked）；需开启 iCloud 云盘 / iCloud Drive required。"
-        }
-      ]
-    },
-    {
       "name": "RedditFilter",
       "bundleIdentifier": "com.reddit.Reddit",
       "developerName": "and101",
@@ -224,6 +202,28 @@
       ]
     },
     {
+      "name": "GlassForSlabs",
+      "bundleIdentifier": "com.vct.glassforslabs",
+      "developerName": "VincentGan260",
+      "subtitle": "直板也要玻璃",
+      "localizedDescription": "v2.2 更新日志\n\n新增应用\n· 新增 Facebook：开启系统原生玻璃底栏，作用于当前安装的全部账号。\n· 新增 Instagram：可按账号选择系统原生样式或 Instagram 样式，并支持检查、开启、关闭和还原。\n· 新增 YouTube：开启播放器控制栏、迷你播放器等毛玻璃效果，首页底部导航暂不支持。\n\nTikTok\n· 恢复写入：支持 TikTok 48.3.0，同步底栏开关与启动快照，检查、开启、关闭和还原都可以使用。\n\n问题修复\n· 修复 Instagram 新版配置无法识别的问题，检查、开启、关闭和还原可正常使用。\n· 问题自查更简单：直接说明每一步怎么操作，共享证书导致无法访问时提示把 Bundle ID 改成证书对应的包名。\n· 错误报告更完整：详细检测结果和操作日志统一放进导出的错误报告。\n\n温馨提示：可直接覆盖安装，无需卸载，本机备份会保留。重签时保持默认设置，操作前请先完全退出目标应用。小红书仅支持 iOS 27.1 及以上系统，效果失效后重新开启一次即可。本工具免费开源发布，严禁倒卖。",
+      "iconURL": "https://pic2.ziyuan.wang/user/sakura/2026/12/GlassForSlabs_39f75c84d6dd4.png",
+      "version": "2.2",
+      "versionDate": "2026-12-23T07:21:46Z",
+      "versionDescription": "v2.2 更新日志\n\n新增应用\n· 新增 Facebook：开启系统原生玻璃底栏，作用于当前安装的全部账号。\n· 新增 Instagram：可按账号选择系统原生样式或 Instagram 样式，并支持检查、开启、关闭和还原。\n· 新增 YouTube：开启播放器控制栏、迷你播放器等毛玻璃效果，首页底部导航暂不支持。\n\nTikTok\n· 恢复写入：支持 TikTok 48.3.0，同步底栏开关与启动快照，检查、开启、关闭和还原都可以使用。\n\n问题修复\n· 修复 Instagram 新版配置无法识别的问题，检查、开启、关闭和还原可正常使用。\n· 问题自查更简单：直接说明每一步怎么操作，共享证书导致无法访问时提示把 Bundle ID 改成证书对应的包名。\n· 错误报告更完整：详细检测结果和操作日志统一放进导出的错误报告。\n\n温馨提示：可直接覆盖安装，无需卸载，本机备份会保留。重签时保持默认设置，操作前请先完全退出目标应用。小红书仅支持 iOS 27.1 及以上系统，效果失效后重新开启一次即可。本工具免费开源发布，严禁倒卖。",
+      "downloadURL": "https://github.com/VincentGan260/GlassForSlabs/releases/download/v2.2/GlassForSlabs_2.2.ipa",
+      "size": 8179061,
+      "versions": [
+        {
+          "version": "2.2",
+          "date": "2026-12-23T07:21:46Z",
+          "downloadURL": "https://github.com/VincentGan260/GlassForSlabs/releases/download/v2.2/GlassForSlabs_2.2.ipa",
+          "size": 8179061,
+          "localizedDescription": "v2.2 更新日志\n\n新增应用\n· 新增 Facebook：开启系统原生玻璃底栏，作用于当前安装的全部账号。\n· 新增 Instagram：可按账号选择系统原生样式或 Instagram 样式，并支持检查、开启、关闭和还原。\n· 新增 YouTube：开启播放器控制栏、迷你播放器等毛玻璃效果，首页底部导航暂不支持。\n\nTikTok\n· 恢复写入：支持 TikTok 48.3.0，同步底栏开关与启动快照，检查、开启、关闭和还原都可以使用。\n\n问题修复\n· 修复 Instagram 新版配置无法识别的问题，检查、开启、关闭和还原可正常使用。\n· 问题自查更简单：直接说明每一步怎么操作，共享证书导致无法访问时提示把 Bundle ID 改成证书对应的包名。\n· 错误报告更完整：详细检测结果和操作日志统一放进导出的错误报告。\n\n温馨提示：可直接覆盖安装，无需卸载，本机备份会保留。重签时保持默认设置，操作前请先完全退出目标应用。小红书仅支持 iOS 27.1 及以上系统，效果失效后重新开启一次即可。本工具免费开源发布，严禁倒卖。"
+        }
+      ]
+    },
+    {
       "name": "WorkTweaks",
       "bundleIdentifier": "cc.forcequit.worse-query",
       "developerName": "adnan120hz",
@@ -242,6 +242,138 @@
           "downloadURL": "https://github.com/adnan120hz/WorkTweaks/releases/download/v11.0/WorkTweaks-1293bc8c.ipa",
           "size": 51412194,
           "localizedDescription": "Introducing WorkTweaks v11.0\r\n\r\nSupport ios 15 up to 27.4!\r\n- Tweaks menu now works on iOS 27.3 beta 2, beta 3, RC, official stable, and 27.4 beta 1\r\n- Tested working on iOS 27.3 official stable\r\n- iOS 27.0 up to 27.4 status is Full supported\r\n- Support information is now ordered from iOS 15 upward\r\n- iOS 15 to 18 have potential support, with the Tweaks menu locked\r\n- iOS 26 has experimental support\r\n- The unsupported iOS screen is updated to v11.0 with the current support information\r\n\r\nLocal AI\r\n- New Local AI menu, fully offline with no internet needed\r\n- 1,488 contexts about the features, what they do, how to use them, and troubleshooting\r\n- A table of suggested questions you can tap, or type your own question\r\n\r\nIcons\r\n- iOS 18 Icon Dark is fixed, Dark icons now appear\r\n- Light and Dark icon artwork is higher quality, with no border\r\n- Custom Icon Color now matches your chosen center and edge colors on the Home Screen\r\n- The Icon Color preview matches the result you get\r\n\r\nUI\r\n- Tweaks New UI is revamped to be roomier and more comfortable\r\n- Aesthetic UI is back to its original layout\r\n- Credit cards are removed from the App Data and Deploy menus, credits remain in License and Credits inside the app\r\n\r\nPosterBoard\r\n- PosterBoard now has a third install method\r\n- The Create PosterBoard preview is no longer cropped\r\n- Support up to 27.4 beta 1\r\n\r\nOther\r\n- New beta testers are credited inside the app\r\n\r\nNote:\r\nON IOS 27.3 beta 2 YOU NEED SYNC ICLOUD DRIVE AND SIRI ON! \r\n\r\nSupport me\r\nBuy Subscriptions, and like, comment, and follow my videos.\r\nThank you for all the support.\r\n\r\nUse at your own risk!"
+        }
+      ]
+    },
+    {
+      "name": "mloc",
+      "bundleIdentifier": "com.huami.mloc",
+      "developerName": "huami1314",
+      "subtitle": "虚拟定位工具",
+      "localizedDescription": "基于 **CVE-2026-114015** 的 gs-loc MITM 下发本机定位：`locationd` 读到的 `isSimulatedBySoftware` 与 `isProducedByAccessory` **都是 `false`**，不会被判定为模拟定位。\n\n**支持版本**：iOS / iPadOS **26.0 – 27.3**\n**27.3.1 已修复**该漏洞，升级后不可用（18.7.13 / 17.7.12 之后同理）。iOS 26.x 没有单独修复版本，整条均未修复。\n\n上游项目：[wloc-ios](https://github.com/ios151/wloc-ios-source)\n\n> 本机隧道依赖 Network Extension 权限，需用具备该权限的证书签名安装。仅限你自己拥有并控制的设备。",
+      "iconURL": "https://pic2.ziyuan.wang/user/sakura/2026/12/wloc-icon_517b8ea7cdd28.webp",
+      "version": "1.4",
+      "versionDate": "2026-12-22T22:00:34Z",
+      "versionDescription": "基于 **CVE-2026-114015** 的 gs-loc MITM 下发本机定位：`locationd` 读到的 `isSimulatedBySoftware` 与 `isProducedByAccessory` **都是 `false`**，不会被判定为模拟定位。\n\n**支持版本**：iOS / iPadOS **26.0 – 27.3**\n**27.3.1 已修复**该漏洞，升级后不可用（18.7.13 / 17.7.12 之后同理）。iOS 26.x 没有单独修复版本，整条均未修复。\n\n上游项目：[wloc-ios](https://github.com/ios151/wloc-ios-source)\n\n> 本机隧道依赖 Network Extension 权限，需用具备该权限的证书签名安装。仅限你自己拥有并控制的设备。",
+      "downloadURL": "https://github.com/huami1314/mloc/releases/download/v1.4/MLoc.ipa",
+      "size": 4095886,
+      "versions": [
+        {
+          "version": "1.4",
+          "date": "2026-12-22T22:00:34Z",
+          "downloadURL": "https://github.com/huami1314/mloc/releases/download/v1.4/MLoc.ipa",
+          "size": 4095886,
+          "localizedDescription": "基于 **CVE-2026-114015** 的 gs-loc MITM 下发本机定位：`locationd` 读到的 `isSimulatedBySoftware` 与 `isProducedByAccessory` **都是 `false`**，不会被判定为模拟定位。\n\n**支持版本**：iOS / iPadOS **26.0 – 27.3**\n**27.3.1 已修复**该漏洞，升级后不可用（18.7.13 / 17.7.12 之后同理）。iOS 26.x 没有单独修复版本，整条均未修复。\n\n上游项目：[wloc-ios](https://github.com/ios151/wloc-ios-source)\n\n> 本机隧道依赖 Network Extension 权限，需用具备该权限的证书签名安装。仅限你自己拥有并控制的设备。"
+        }
+      ]
+    },
+    {
+      "name": "GestaltX",
+      "bundleIdentifier": "com.huami.gestultx",
+      "developerName": "huami1314",
+      "subtitle": "GestaltX",
+      "localizedDescription": "English | [简体中文](https://github.com/huamidev/GestaltX/blob/v1.2.4/CHANGELOG_ZH-CN.md)\n\nBuild `12230121`.\n\n### Fixed\n\n- Fixed MobileGestalt token acquisition failing on iOS 27.3.1 after the App Group container path switches to another UUID.\n- Improved LiveContainer handling: safely supports an additional empty App Group on iOS 27.3+ while active and protected containers remain blocked.\n- Removed the ineffective legacy fallback after iOS 27.3+ race failures.",
+      "iconURL": "https://pic2.ziyuan.wang/user/sakura/2026/12/GestaltX_595a1f44e6d90.webp",
+      "version": "1.2.4",
+      "versionDate": "2026-12-22T17:32:00Z",
+      "versionDescription": "English | [简体中文](https://github.com/huamidev/GestaltX/blob/v1.2.4/CHANGELOG_ZH-CN.md)\n\nBuild `12230121`.\n\n### Fixed\n\n- Fixed MobileGestalt token acquisition failing on iOS 27.3.1 after the App Group container path switches to another UUID.\n- Improved LiveContainer handling: safely supports an additional empty App Group on iOS 27.3+ while active and protected containers remain blocked.\n- Removed the ineffective legacy fallback after iOS 27.3+ race failures.",
+      "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.2.4/GestaltX_1.2.4.ipa",
+      "size": 7142403,
+      "versions": [
+        {
+          "version": "1.2.4",
+          "date": "2026-12-22T17:32:00Z",
+          "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.2.4/GestaltX_1.2.4.ipa",
+          "size": 7142403,
+          "localizedDescription": "English | [简体中文](https://github.com/huamidev/GestaltX/blob/v1.2.4/CHANGELOG_ZH-CN.md)\n\nBuild `12230121`.\n\n### Fixed\n\n- Fixed MobileGestalt token acquisition failing on iOS 27.3.1 after the App Group container path switches to another UUID.\n- Improved LiveContainer handling: safely supports an additional empty App Group on iOS 27.3+ while active and protected containers remain blocked.\n- Removed the ineffective legacy fallback after iOS 27.3+ race failures."
+        }
+      ]
+    },
+    {
+      "name": "placard",
+      "bundleIdentifier": "me.ssus.placard",
+      "developerName": "LinkPass888",
+      "subtitle": "Placard",
+      "localizedDescription": "相对上游 frs0n/placard v2.0.3 的改动：\n\n- 新增 hotd0g 漏洞后端，与 worse_query 二选一，首页齿轮进入设置切换\n- 支持导入 blobswap 的 hotd0g 令牌（粘贴或剪贴板），已覆盖路径可跳过 hotd0g 链路\n- 软件支持版本：iOS/iPadOS 18.0 – 27.3（hotd0g 15.0 – 27.3，worse_query 26.0 – 27.2）\n\n---\n\nChanges relative to upstream frs0n/placard v2.0.3:\n\n- Added the hotd0g backend alongside worse_query, switchable in Settings from the home gear\n- Import blobswap hotd0g tokens (paste or clipboard) to skip the hotd0g chain on covered paths\n- Supported versions: iOS/iPadOS 18.0 – 27.3 (hotd0g 15.0 – 27.3, worse_query 26.0 – 27.2)",
+      "iconURL": "https://pic2.ziyuan.wang/user/sakura/2026/12/app-icon_55c7e6ca5a8c4.webp",
+      "version": "2.1.0",
+      "versionDate": "2026-12-17T08:21:38Z",
+      "versionDescription": "相对上游 frs0n/placard v2.0.3 的改动：\n\n- 新增 hotd0g 漏洞后端，与 worse_query 二选一，首页齿轮进入设置切换\n- 支持导入 blobswap 的 hotd0g 令牌（粘贴或剪贴板），已覆盖路径可跳过 hotd0g 链路\n- 软件支持版本：iOS/iPadOS 18.0 – 27.3（hotd0g 15.0 – 27.3，worse_query 26.0 – 27.2）\n\n---\n\nChanges relative to upstream frs0n/placard v2.0.3:\n\n- Added the hotd0g backend alongside worse_query, switchable in Settings from the home gear\n- Import blobswap hotd0g tokens (paste or clipboard) to skip the hotd0g chain on covered paths\n- Supported versions: iOS/iPadOS 18.0 – 27.3 (hotd0g 15.0 – 27.3, worse_query 26.0 – 27.2)",
+      "downloadURL": "https://github.com/LinkPass888/placard/releases/download/v2.1.0/placard-v2.1.0-unsigned.ipa",
+      "size": 4168095,
+      "versions": [
+        {
+          "version": "2.1.0",
+          "date": "2026-12-17T08:21:38Z",
+          "downloadURL": "https://github.com/LinkPass888/placard/releases/download/v2.1.0/placard-v2.1.0-unsigned.ipa",
+          "size": 4168095,
+          "localizedDescription": "相对上游 frs0n/placard v2.0.3 的改动：\n\n- 新增 hotd0g 漏洞后端，与 worse_query 二选一，首页齿轮进入设置切换\n- 支持导入 blobswap 的 hotd0g 令牌（粘贴或剪贴板），已覆盖路径可跳过 hotd0g 链路\n- 软件支持版本：iOS/iPadOS 18.0 – 27.3（hotd0g 15.0 – 27.3，worse_query 26.0 – 27.2）\n\n---\n\nChanges relative to upstream frs0n/placard v2.0.3:\n\n- Added the hotd0g backend alongside worse_query, switchable in Settings from the home gear\n- Import blobswap hotd0g tokens (paste or clipboard) to skip the hotd0g chain on covered paths\n- Supported versions: iOS/iPadOS 18.0 – 27.3 (hotd0g 15.0 – 27.3, worse_query 26.0 – 27.2)"
+        }
+      ]
+    },
+    {
+      "name": "WCLab",
+      "bundleIdentifier": "com.huami.wclab",
+      "developerName": "huami1314",
+      "subtitle": "微信实验室",
+      "localizedDescription": "- 修复：显式声明非空 `UILaunchScreen` 与 `UIApplicationSceneManifest`，防止部分签名工具重签后偶发全面屏上下黑边问题",
+      "iconURL": "https://pic2.ziyuan.wang/user/sakura/2026/12/wclab_9f3d66e53c88e.webp",
+      "version": "2.0.5",
+      "versionDate": "2026-12-16T08:43:18Z",
+      "versionDescription": "- 修复：显式声明非空 `UILaunchScreen` 与 `UIApplicationSceneManifest`，防止部分签名工具重签后偶发全面屏上下黑边问题",
+      "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.5/WCLab_2.0.5.ipa",
+      "size": 1152643,
+      "versions": [
+        {
+          "version": "2.0.5",
+          "date": "2026-12-16T08:43:18Z",
+          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.5/WCLab_2.0.5.ipa",
+          "size": 1152643,
+          "localizedDescription": "- 修复：显式声明非空 `UILaunchScreen` 与 `UIApplicationSceneManifest`，防止部分签名工具重签后偶发全面屏上下黑边问题"
+        }
+      ]
+    },
+    {
+      "name": "BattLab",
+      "bundleIdentifier": "com.huami.battlab",
+      "developerName": "huami1314",
+      "subtitle": "电池遥测查看器",
+      "localizedDescription": "BattLab v0.1.2",
+      "iconURL": "https://pic2.ziyuan.wang/user/sakura/2026/12/107_cbaa925684386.png",
+      "version": "0.1.2",
+      "versionDate": "2026-12-16T08:41:41Z",
+      "versionDescription": "BattLab v0.1.2",
+      "downloadURL": "https://github.com/huami1314/BattLab/releases/download/v0.1.2/BattLab_0.1.2.ipa",
+      "size": 269082,
+      "versions": [
+        {
+          "version": "0.1.2",
+          "date": "2026-12-16T08:41:41Z",
+          "downloadURL": "https://github.com/huami1314/BattLab/releases/download/v0.1.2/BattLab_0.1.2.ipa",
+          "size": 269082,
+          "localizedDescription": "BattLab v0.1.2"
+        }
+      ]
+    },
+    {
+      "name": "AirBeep",
+      "bundleIdentifier": "com.linkpass888.airbeep",
+      "developerName": "LinkPass888",
+      "subtitle": "系统提示音控制",
+      "localizedDescription": "## [3.0.8] - 2026-12-15\n\n### English / Fixed\n- **Silencing no longer fails when a tone file is missing.** On some iOS 27\n  devices StopDisclosure.caf is absent or replaced by a folder; AirBeep now\n  skips unreadable optional files instead of failing and rolling back.\n\n### English / Changed\n- **iCloud Drive hint restored.** AirBeep still needs iCloud Drive. When the\n  tone files cannot be reached, the home screen again tells you to turn on\n  iCloud Drive for the Files app, and the note below the switches is back.\n- **Signature warning shows once.** The alert about a certificate\n  application-identifier that does not match the bundle id now appears on\n  first launch after install only, not every time the app opens.\n- Lock confirmation title unified to \"Lock cache\"; Chinese copy spacing fixed.\n\n---\n\n### 中文 / 修复\n- **提示音文件缺失时静音不再失败。** 部分 iOS 27 设备上 StopDisclosure.caf\n  缺失或被换成目录，AirBeep 现在会跳过读不到的可选文件，不再静音失败回滚。\n\n### 中文 / 变更\n- **恢复 iCloud 云盘提示。** AirBeep 仍需要开启 iCloud 云盘。无法访问提示音\n  文件时，首页会重新提示开启「文件」App 的 iCloud 云盘，开关下方的提醒也已恢复。\n- **签名提醒只弹一次。** 证书 application-identifier 与 bundle id 不一致的弹窗，\n  改为安装后首次打开时提示，不再每次打开都弹。\n- 锁定弹窗标题统一为「锁定缓存」，证书提示中文加空格。\n\n---\n\n**Requirements / 系统要求**：iOS/iPadOS 26.0 – 27.3 RC（之后的版本未经测试，但不拦截 / later versions untested, not blocked）；需开启 iCloud 云盘 / iCloud Drive required。",
+      "iconURL": "https://pic2.ziyuan.wang/user/sakura/2026/12/AppIcon76x76@2x~ipad (3)_10d8718d79c70.png",
+      "version": "3.0.8",
+      "versionDate": "2026-12-15T01:37:36Z",
+      "versionDescription": "## [3.0.8] - 2026-12-15\n\n### English / Fixed\n- **Silencing no longer fails when a tone file is missing.** On some iOS 27\n  devices StopDisclosure.caf is absent or replaced by a folder; AirBeep now\n  skips unreadable optional files instead of failing and rolling back.\n\n### English / Changed\n- **iCloud Drive hint restored.** AirBeep still needs iCloud Drive. When the\n  tone files cannot be reached, the home screen again tells you to turn on\n  iCloud Drive for the Files app, and the note below the switches is back.\n- **Signature warning shows once.** The alert about a certificate\n  application-identifier that does not match the bundle id now appears on\n  first launch after install only, not every time the app opens.\n- Lock confirmation title unified to \"Lock cache\"; Chinese copy spacing fixed.\n\n---\n\n### 中文 / 修复\n- **提示音文件缺失时静音不再失败。** 部分 iOS 27 设备上 StopDisclosure.caf\n  缺失或被换成目录，AirBeep 现在会跳过读不到的可选文件，不再静音失败回滚。\n\n### 中文 / 变更\n- **恢复 iCloud 云盘提示。** AirBeep 仍需要开启 iCloud 云盘。无法访问提示音\n  文件时，首页会重新提示开启「文件」App 的 iCloud 云盘，开关下方的提醒也已恢复。\n- **签名提醒只弹一次。** 证书 application-identifier 与 bundle id 不一致的弹窗，\n  改为安装后首次打开时提示，不再每次打开都弹。\n- 锁定弹窗标题统一为「锁定缓存」，证书提示中文加空格。\n\n---\n\n**Requirements / 系统要求**：iOS/iPadOS 26.0 – 27.3 RC（之后的版本未经测试，但不拦截 / later versions untested, not blocked）；需开启 iCloud 云盘 / iCloud Drive required。",
+      "downloadURL": "https://github.com/LinkPass888/AirBeep/releases/download/v3.0.8/airbeep-v3.0.8-unsigned.ipa",
+      "size": 255858,
+      "versions": [
+        {
+          "version": "3.0.8",
+          "date": "2026-12-15T01:37:36Z",
+          "downloadURL": "https://github.com/LinkPass888/AirBeep/releases/download/v3.0.8/airbeep-v3.0.8-unsigned.ipa",
+          "size": 255858,
+          "localizedDescription": "## [3.0.8] - 2026-12-15\n\n### English / Fixed\n- **Silencing no longer fails when a tone file is missing.** On some iOS 27\n  devices StopDisclosure.caf is absent or replaced by a folder; AirBeep now\n  skips unreadable optional files instead of failing and rolling back.\n\n### English / Changed\n- **iCloud Drive hint restored.** AirBeep still needs iCloud Drive. When the\n  tone files cannot be reached, the home screen again tells you to turn on\n  iCloud Drive for the Files app, and the note below the switches is back.\n- **Signature warning shows once.** The alert about a certificate\n  application-identifier that does not match the bundle id now appears on\n  first launch after install only, not every time the app opens.\n- Lock confirmation title unified to \"Lock cache\"; Chinese copy spacing fixed.\n\n---\n\n### 中文 / 修复\n- **提示音文件缺失时静音不再失败。** 部分 iOS 27 设备上 StopDisclosure.caf\n  缺失或被换成目录，AirBeep 现在会跳过读不到的可选文件，不再静音失败回滚。\n\n### 中文 / 变更\n- **恢复 iCloud 云盘提示。** AirBeep 仍需要开启 iCloud 云盘。无法访问提示音\n  文件时，首页会重新提示开启「文件」App 的 iCloud 云盘，开关下方的提醒也已恢复。\n- **签名提醒只弹一次。** 证书 application-identifier 与 bundle id 不一致的弹窗，\n  改为安装后首次打开时提示，不再每次打开都弹。\n- 锁定弹窗标题统一为「锁定缓存」，证书提示中文加空格。\n\n---\n\n**Requirements / 系统要求**：iOS/iPadOS 26.0 – 27.3 RC（之后的版本未经测试，但不拦截 / later versions untested, not blocked）；需开启 iCloud 云盘 / iCloud Drive required。"
         }
       ]
     },
@@ -312,50 +444,6 @@
       ]
     },
     {
-      "name": "SideInstaller",
-      "bundleIdentifier": "com.frizzlem.sideinstaller",
-      "developerName": "FrizzleM",
-      "subtitle": "SideStore 安装工具",
-      "localizedDescription": "## v2.7.3: Sign-in gets past error -29004\n\n### Fixed\n- **Sign-in no longer stops at error -29004**, \"possible environment mismatch\". Apple turns down most new anisette identities made without a serial number, so SideInstaller now makes them with one, as iLoader does. A first sign-in takes seconds instead of minutes. If you're signed in, you stay signed in.\n- **A new SideStore installed by SideInstaller gets the same serial number**, so its own sign-in shouldn't stop there either. A SideStore you've already opened is left as it is: the [README](https://github.com/FrizzleM/SideInstaller#sign-in-stops-at-error--29004) has the steps for it.\n\n### Can't sign in to update?\nIn 2.7.2, go to **Settings › Anisette Server › Client config**, enter `C02000000000` (C02 and nine zeros) as the serial number, save, and sign in again.",
-      "iconURL": "https://pic2.ziyuan.wang/user/sakura/2026/12/favicon-192_2506f62759ffa.webp",
-      "version": "2.7.3",
-      "versionDate": "2026-12-28T11:36:44Z",
-      "versionDescription": "## v2.7.3: Sign-in gets past error -29004\n\n### Fixed\n- **Sign-in no longer stops at error -29004**, \"possible environment mismatch\". Apple turns down most new anisette identities made without a serial number, so SideInstaller now makes them with one, as iLoader does. A first sign-in takes seconds instead of minutes. If you're signed in, you stay signed in.\n- **A new SideStore installed by SideInstaller gets the same serial number**, so its own sign-in shouldn't stop there either. A SideStore you've already opened is left as it is: the [README](https://github.com/FrizzleM/SideInstaller#sign-in-stops-at-error--29004) has the steps for it.\n\n### Can't sign in to update?\nIn 2.7.2, go to **Settings › Anisette Server › Client config**, enter `C02000000000` (C02 and nine zeros) as the serial number, save, and sign in again.",
-      "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v2.7.3/SideInstaller.ipa",
-      "size": 14065473,
-      "versions": [
-        {
-          "version": "2.7.3",
-          "date": "2026-12-28T11:36:44Z",
-          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v2.7.3/SideInstaller.ipa",
-          "size": 14065473,
-          "localizedDescription": "## v2.7.3: Sign-in gets past error -29004\n\n### Fixed\n- **Sign-in no longer stops at error -29004**, \"possible environment mismatch\". Apple turns down most new anisette identities made without a serial number, so SideInstaller now makes them with one, as iLoader does. A first sign-in takes seconds instead of minutes. If you're signed in, you stay signed in.\n- **A new SideStore installed by SideInstaller gets the same serial number**, so its own sign-in shouldn't stop there either. A SideStore you've already opened is left as it is: the [README](https://github.com/FrizzleM/SideInstaller#sign-in-stops-at-error--29004) has the steps for it.\n\n### Can't sign in to update?\nIn 2.7.2, go to **Settings › Anisette Server › Client config**, enter `C02000000000` (C02 and nine zeros) as the serial number, save, and sign in again."
-        }
-      ]
-    },
-    {
-      "name": "3uFPSync-iOS",
-      "bundleIdentifier": "com.sociart.fpsync",
-      "developerName": "soci-art",
-      "subtitle": "3u 授权同步工具",
-      "localizedDescription": "简体中文 | [English](https://github.com/soci-art/3uFPSync-iOS/blob/main/docs/RELEASE-1.0.9.en.md)\n\n> [!WARNING]\n> **iOS 15/16 的 classic 首次授权、TLS ATC、安装取消/进度尚未真机验证。**\n> 遇到问题请及时提交到仓库 issues：https://github.com/soci-art/3uFPSync-iOS/issues\n\n# 3uFPSync-iOS v1.0.9\n\n## 修复内容\n\n- 修复上传安装包中途卡住（常见于进度 80% 附近）的问题\n- 修复取消安装时显示「写入失败」的问题，改为「已取消」\n- 修复连接已断开时 staging 清理误报「文件已由系统清理」的问题\n\n## 兼容性\n\n- 最低系统：iOS 15.0\n- iOS 15/16：classic 回环路径\n- iOS 17/18/26/27：RSD/RemotePairing\n- 无线配对：iOS 27\n\n## 已知限制\n\n- 内置回环需要签名带 NetworkExtension 权限；无权限时使用 LocalDevVPN 或外部回环\n- 其他账户加密的 IPA 需要填写源 FairPlay 凭证\n- aid 路线已移除\n- 若上传仍中断，续传 3 次仍失败会报错，重试即可",
-      "iconURL": "https://pic2.ziyuan.wang/user/sakura/2026/12/icon_fb250cdb395e3.webp",
-      "version": "1.0.9",
-      "versionDate": "2026-12-28T17:03:14Z",
-      "versionDescription": "简体中文 | [English](https://github.com/soci-art/3uFPSync-iOS/blob/main/docs/RELEASE-1.0.9.en.md)\n\n> [!WARNING]\n> **iOS 15/16 的 classic 首次授权、TLS ATC、安装取消/进度尚未真机验证。**\n> 遇到问题请及时提交到仓库 issues：https://github.com/soci-art/3uFPSync-iOS/issues\n\n# 3uFPSync-iOS v1.0.9\n\n## 修复内容\n\n- 修复上传安装包中途卡住（常见于进度 80% 附近）的问题\n- 修复取消安装时显示「写入失败」的问题，改为「已取消」\n- 修复连接已断开时 staging 清理误报「文件已由系统清理」的问题\n\n## 兼容性\n\n- 最低系统：iOS 15.0\n- iOS 15/16：classic 回环路径\n- iOS 17/18/26/27：RSD/RemotePairing\n- 无线配对：iOS 27\n\n## 已知限制\n\n- 内置回环需要签名带 NetworkExtension 权限；无权限时使用 LocalDevVPN 或外部回环\n- 其他账户加密的 IPA 需要填写源 FairPlay 凭证\n- aid 路线已移除\n- 若上传仍中断，续传 3 次仍失败会报错，重试即可",
-      "downloadURL": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.0.9/3uFPSync-iOS-1.0.9-unsigned.ipa",
-      "size": 9883592,
-      "versions": [
-        {
-          "version": "1.0.9",
-          "date": "2026-12-28T17:03:14Z",
-          "downloadURL": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.0.9/3uFPSync-iOS-1.0.9-unsigned.ipa",
-          "size": 9883592,
-          "localizedDescription": "简体中文 | [English](https://github.com/soci-art/3uFPSync-iOS/blob/main/docs/RELEASE-1.0.9.en.md)\n\n> [!WARNING]\n> **iOS 15/16 的 classic 首次授权、TLS ATC、安装取消/进度尚未真机验证。**\n> 遇到问题请及时提交到仓库 issues：https://github.com/soci-art/3uFPSync-iOS/issues\n\n# 3uFPSync-iOS v1.0.9\n\n## 修复内容\n\n- 修复上传安装包中途卡住（常见于进度 80% 附近）的问题\n- 修复取消安装时显示「写入失败」的问题，改为「已取消」\n- 修复连接已断开时 staging 清理误报「文件已由系统清理」的问题\n\n## 兼容性\n\n- 最低系统：iOS 15.0\n- iOS 15/16：classic 回环路径\n- iOS 17/18/26/27：RSD/RemotePairing\n- 无线配对：iOS 27\n\n## 已知限制\n\n- 内置回环需要签名带 NetworkExtension 权限；无权限时使用 LocalDevVPN 或外部回环\n- 其他账户加密的 IPA 需要填写源 FairPlay 凭证\n- aid 路线已移除\n- 若上传仍中断，续传 3 次仍失败会报错，重试即可"
-        }
-      ]
-    },
-    {
       "name": "ipadn",
       "bundleIdentifier": "app.local.iPadn",
       "developerName": "mengangs",
@@ -374,94 +462,6 @@
           "downloadURL": "https://github.com/mengangs/ipadn/releases/download/v2.3.5/iPadn-2.3.5-lite-unsigned.ipa",
           "size": 49971723,
           "localizedDescription": "## iPadn 2.3.5\r\n\r\n**目录 / Contents**：[简体中文](#-核心修复与优化) · [TestFlight 说明与免责](#-testflight-实验性说明与免责声明) · [English](#english) · [TestFlight Notice](#testflight-experimental-notice--disclaimer)\r\n\r\n本次为 **v2.3.5** 稳定性修复与体验升级版：根治 **iOS 16.0–16.2 强链接符号闪退**、**iOS 27.2 beta 2 历史版本加载闪退** 与 **iPadOS 全屏/专业模式导航栏异常**；**TestFlight 现支持切换下载 Apple TV 等多平台测试包**并统一展示单色客户端标识，同时修复大型/多变体游戏误报「产物校验失败，已清理」及详情页顶部虚化异常；在「设置 › 外观与图标」开放**自定义全部 177 个 Apple 商店地区**（支持搜索筛选、勾选、拖拽排序与国旗展示）；并修复 FairPlay 高熵插件误拒、登录 `5020`/2FA 提示、未购免费应用首次获取旧版报错与「应用包」批量导入打断问题。安装包均未签名，请使用自用签名工具签名后安装。\r\n\r\n### 🔧 核心修复与优化\r\n\r\n- **修复 iOS 16/27 闪退与 iPadOS 专业模式导航异常**\r\n  - 移除强链接 iOS 17+/18+ 的 `UnevenRoundedRectangle` 与全部 `.onGeometryChange` 调用，改用向后兼容路径与几何读取实现，根治 iOS 16.0 / 16.0.2 / 16.2 打开界面或卡片时因动态符号缺失导致的闪退。\r\n  - 修复 iOS 27.2 beta 2 在应用详情页加载历史版本时偶发崩溃的问题（修正版本行布局优先级与骨架屏几何回调防抖阈值）。\r\n  - 修复 iPadOS 全屏及开启「专业模式」后导航栏切换错乱、标题丢失与工具栏按钮跨标签泄露的问题，改为按当前活动标签隔离独立导航栈。\r\n- **TestFlight 支持 Apple TV 多平台下载、校验修复与顶部优化**\r\n  - TestFlight 详情页新增多平台切换（如 `iOS` / `Apple TV`），支持直接下载 Apple TV（tvOS）测试包，并与同一应用的 iOS 测试包独立索引、互不覆盖。\r\n  - 在「下载」「应用包」「存储空间」「包体详情」「解密详情」等全应用页面为 Apple TV 等非 iPhone 包并列展示单色客户端图标（紧邻单色 TestFlight 图标）；点击 TestFlight 任务与安装包详情均可查看来源、客户端与对应最低系统版本（如 `tvOS`）；Apple TV 测试包下载后与常规商店包一致不显示「安装」按钮且不触发自动安装。\r\n  - 修复 TestFlight 下载大型/多变体游戏（如多架构或超大二进制包）误报「产物校验失败，已清理」的问题：改用流式读取 Mach-O 头部前缀并兼容 FAT 32/64 位架构 `cryptid` 校验，修正替换 SINF 计数与完整变体（`packages.full`）筛选逻辑。\r\n  - 修复进入 TestFlight 应用详情页时顶部状态栏与封面衔接处出现浅色虚化断层的显示异常，改用不透明模糊与导航栏原生外观平滑衔接。\r\n- **设置开放自定义 177 个商店地区（支持搜索筛选与排序）**\r\n  - 在「设置 › 外观与图标 › 商店地区」开放自定义管理搜索页显示的地区列表，覆盖全部 **177** 个 Apple App Store 商店地区（补齐 `AF`、`LI`）。\r\n  - 支持按中文名称、英文名称或 ISO‑2 地区代码实时搜索筛选（精确匹配代码优先置顶）、点击勾选、拖拽排序、国旗与代码同屏展示及一键「恢复默认」（至少保留 1 个地区）。\r\n- **修复 FairPlay 解密误拒、首次获取旧版报错与批量导入体验**\r\n  - 修复专业模式本机 FairPlay 解密部分高熵插件二进制（如 `_codecs_cn`）时被误判校验失败的问题，补充基于解码后指令特征的放行校验。\r\n  - 完善 App Store 登录诊断与错误文案：记录 `SAPSigner` 失败阶段详情，修正 `5020` 与双重认证提示文案，避免误导。\r\n  - 修复未获取过的免费应用首次「获取」并加载历史版本时因 Apple 许可延迟偶发失败的问题（获取许可后自动清理旧缓存并执行短退避重试）。\r\n  - 修复「应用包」批量导入多个 IPA 时中途自动跳进详情页打断队列的问题，新增实时导入计数（`正在添加安装包（已完成/总数）`）、批量完成提示与可关闭错误横幅。\r\n\r\n---\r\n\r\n### 📢 官方频道与反馈说明\r\n\r\n- **官方 Telegram 频道**：👉 [**https://t.me/ipadn_official**](https://t.me/ipadn_official)\r\n- **GitHub Issues 仅保留只读归档**：新版安装包与源码优先在官方 Telegram 频道发布；使用问题、排障与 Bug 反馈请直接前往频道**对应版本贴文评论区**提交。\r\n\r\n### ⚠️ TestFlight 实验性说明与免责声明\r\n\r\n- **实验性功能提醒**：TestFlight 下载与原生安装为 `v2.3.x` 系列推出的**实验性功能**，受 Apple 服务端策略、账号当前有效 Beta 资格、本地网络/代理与本机配对影响，建议先使用备用 Apple 账号体验，勿分享配对文件、令牌或完整备份；详细用法与排障指南见 [README — TestFlight 实验性新功能](README.md#testflight-实验性新功能)。\r\n- **免责声明**：iPadn 基于 [GPL-2.0-or-later](LICENSE) 开源，仅限个人合法备份、授权测试与技术研究，与 Apple Inc. 无关；因使用本工具带来的账号风控或数据风险由使用者自行承担。\r\n\r\n### 📦 安装包与签名源\r\n\r\n- `iPadn-2.3.5-unsigned.ipa`：标准版，含实时活动（灵动岛、锁屏进度）与桌面小组件扩展，签名需要 2 个 App ID。\r\n- `iPadn-2.3.5-lite-unsigned.ipa`：精简版，移除扩展，只需 1 个 App ID；不提供实时活动或小组件，其他功能完全一致。\r\n- SideStore、AltStore、Feather 等签名工具可添加源：`https://raw.githubusercontent.com/mengangs/ipadn/main/altstore-source.json`。\r\n\r\n---\r\n\r\n### English\r\n\r\n**v2.3.5** delivers key stability fixes and highly requested improvements: eliminates **iOS 16.0–16.2 strong-linked symbol crashes**, **iOS 27.2 beta 2 version-history crashes**, and **iPadOS full-screen / Pro mode toolbar & navigation bugs**; adds **multi-platform TestFlight downloads (including Apple TV)** with monochrome client badges, fixes false validation rejections on large/multi-variant games, and polishes the TestFlight detail top blur; opens a searchable, reorderable **177-region Storefront picker** under Settings › Appearance & icon; and resolves FairPlay high-entropy false rejections, login `5020`/2FA messaging, first-time free-app license retries, and multi-IPA batch import interruptions. Both packages are unsigned—sign with your own tool before installing.\r\n\r\n#### Fixes & Improvements Since v2.3.4\r\n\r\n- **Fix iOS 16/27 Crashes & iPadOS Pro Mode Navigation**\r\n  - Removes strong-linked iOS 17+/18+ `UnevenRoundedRectangle` and all `.onGeometryChange` usages in favor of backward-compatible paths and geometry observers, resolving launch and view crashes on iOS 16.0 / 16.0.2 / 16.2.\r\n  - Fixes a crash on iOS 27.2 beta 2 when loading version history on App Detail by stabilizing row layout priorities and shimmer geometry change thresholds.\r\n  - Fixes missing titles, broken navigation, and leaked cross-tab toolbars in iPadOS full-screen & Pro mode by isolating a single active `NavigationStack` per tab.\r\n- **TestFlight Apple TV Support, Validation & Hero Blur Fix**\r\n  - Adds platform switching (`iOS` / `Apple TV`, etc.) on TestFlight detail pages to download Apple TV (tvOS) beta IPAs alongside iOS builds, indexed cleanly per `(bundle, platform)`.\r\n  - Places monochrome platform icons beside the monochrome TestFlight icon across **Downloads**, **Packages**, **Storage**, **Package Info**, and **Decryption Detail**; displays source, client platform, and accurate minimum OS (e.g., `tvOS`) in task & package details; hides the Install button and skips Auto-Install for Apple TV IPAs just like regular App Store Apple TV downloads.\r\n  - Fixes false \"validation failed, cleaned up\" errors on large or multi-variant TestFlight games via streaming Mach-O header prefix reads, FAT 32/64-bit `cryptid` inspection, accurate SINF replacement counting, and `packages.full`-first variant selection.\r\n  - Eliminates the light top-edge blur band on TestFlight detail pages using opaque hero blur and native navigation bar appearance syncing.\r\n- **Customizable 177 Storefront Regions with Search & Reorder**\r\n  - Adds **Settings › Appearance & icon › Storefront Regions** covering all **177** Apple App Store regions (including `AF` and `LI`).\r\n  - Supports instant search by localized name, English name, or ISO‑2 code (with exact ISO‑2 matches ranked first), tap-to-toggle, drag-to-reorder, flag + code display, and one-tap **Reset to Defaults**.\r\n- **FairPlay, Login/License Retry & Batch Import Fixes**\r\n  - Fixes on-device FairPlay decryption falsely rejecting legitimate high-entropy plugin binaries (such as `_codecs_cn`) by accepting verified decrypted instruction streams.\r\n  - Improves App Store sign-in `5020` / 2FA messaging and adds staged `SAPSigner` failure diagnostics.\r\n  - Automatically invalidates stale version caches and performs short backoff retries after acquiring a free app license so first-time older-version fetches no longer fail on transient `9610` delays.\r\n  - Fixes multi-IPA batch import in **Packages** prematurely opening a detail sheet mid-batch, adding live `(done/total)` progress, batch completion toast, and a dismissible error banner.\r\n\r\n#### Official Telegram Channel & GitHub Issues Archive\r\n- **Official Telegram Channel**: [**https://t.me/ipadn_official**](https://t.me/ipadn_official) (new builds & source archives land here first).\r\n- **GitHub Issues Read-Only**: Please post support questions, TestFlight diagnostics, and bug reports under the matching release post in our Telegram channel.\r\n\r\n#### TestFlight Experimental Notice & Disclaimer\r\n- TestFlight download and native installation in `v2.3.x` are **experimental** and depend on Apple server behavior, active per-account invitations, proxy/DNS setup, and device pairing state. Testing with a secondary Apple Account first is recommended, and never share pairing files, tokens, or unencrypted backups (see [README_EN — TestFlight Experimental](README_EN.md#testflight-experimental)).\r\n- Released under [GPL-2.0-or-later](LICENSE) for authorized personal testing, backups, and research; unaffiliated with Apple Inc., with all account or data risks assumed by the user.\r\n\r\n#### Packages\r\n- `iPadn-2.3.5-unsigned.ipa`: Standard build with Live Activities & Widgets (requires 2 App IDs).\r\n- `iPadn-2.3.5-lite-unsigned.ipa`: Lite build without extensions (requires 1 App ID; identical core features).\r\n- AltStore / SideStore / Feather repo: `https://raw.githubusercontent.com/mengangs/ipadn/main/altstore-source.json`.\r\n\r\n更早版本的更新内容见 [Releases](https://github.com/mengangs/ipadn/releases)。"
-        }
-      ]
-    },
-    {
-      "name": "Awe",
-      "bundleIdentifier": "com.huami.awe",
-      "developerName": "huami1314",
-      "subtitle": "Awe",
-      "localizedDescription": "- 修复：iPhone Duo 横过来布局错乱、被锁在竖屏\n- 修复：iPad 离开视频页会被转回竖屏\n- 修复：横屏全屏时点画面不能暂停和继续，长按倍速、上下滑切换也没反应\n- 优化：横屏时进度条在暂停和倍速时才出来，继续播放就渐隐，不再突然闪一下\n- 优化：转屏时画面跟着一起放大，不再跳一下",
-      "iconURL": "https://pic2.ziyuan.wang/user/sakura/2026/12/aweicon_feec18ec44534.webp",
-      "version": "1.1.2",
-      "versionDate": "2026-12-28T13:51:04Z",
-      "versionDescription": "- 修复：iPhone Duo 横过来布局错乱、被锁在竖屏\n- 修复：iPad 离开视频页会被转回竖屏\n- 修复：横屏全屏时点画面不能暂停和继续，长按倍速、上下滑切换也没反应\n- 优化：横屏时进度条在暂停和倍速时才出来，继续播放就渐隐，不再突然闪一下\n- 优化：转屏时画面跟着一起放大，不再跳一下",
-      "downloadURL": "https://github.com/huami1314/Awe/releases/download/v1.1.2/Awe.ipa",
-      "size": 8297361,
-      "versions": [
-        {
-          "version": "1.1.2",
-          "date": "2026-12-28T13:51:04Z",
-          "downloadURL": "https://github.com/huami1314/Awe/releases/download/v1.1.2/Awe.ipa",
-          "size": 8297361,
-          "localizedDescription": "- 修复：iPhone Duo 横过来布局错乱、被锁在竖屏\n- 修复：iPad 离开视频页会被转回竖屏\n- 修复：横屏全屏时点画面不能暂停和继续，长按倍速、上下滑切换也没反应\n- 优化：横屏时进度条在暂停和倍速时才出来，继续播放就渐隐，不再突然闪一下\n- 优化：转屏时画面跟着一起放大，不再跳一下"
-        }
-      ]
-    },
-    {
-      "name": "lara-f2",
-      "bundleIdentifier": "com.roooot.lara",
-      "developerName": "Ping-2o",
-      "subtitle": "Lara F2",
-      "localizedDescription": "# v2.0.3-terminus — hybrid smart port (audit 190)\r\n\r\nOff-main prerelease on `terminus-only` (main/release untouched).\r\n\r\n## What changed\r\n\r\n### 39-bit classic path restored (lara main v1.1.3 proven primitive)\r\n- Restored F2 sel0/23-op templates + profile-driven socket carrier + H12/H13\r\n  clone transport (`f2leak_tpl*.hwx`, `leak23*.hwx`, `terminus_backend.*`).\r\n- Clone architecture is profile-driven (`clone_architecture` preferred, subtype\r\n  fallback); direct remains preferred when available.\r\n- Terminus runtime is reserved for 42-bit/MTE and explicit\r\n  `-terminusdirect` / `-terminusbulk` on 39-bit.\r\n\r\n### 42-bit/MTE path — Cyanide-terminus beta-4 policy + selected beta-5 fixes\r\n- Default is ANE-direct with a persistent acknowledged bulk session kept open\r\n  for the session (no close-after-init). Socket carrier is opt-in\r\n  (`-terminussocket`) only, and `socket_compatible=false` is accepted.\r\n- Kept safe beta-5 fixes: 42-bit MTE tag preservation, H18 freeze-pointer MTE\r\n  repair, S9 carrier proof, live RemoteCall layout resolver, XNU\r\n  exception-handler teardown / machine-flag restore.\r\n- Audit 190 P0/P1: aperture `0xfffffd...` accepted only on 42-bit while the\r\n  39-bit band is rejected on 42-bit; bulk `restorePending` state retains the\r\n  context until both caches verify restored; bounded cleanup ordering restores\r\n  socket queue/close before ANE drain; template catalog hash cached;\r\n  `-terminusdirect`/`-terminusbulk` wired; no-readback/blocked exact writes\r\n  (`kwrite64_exact_noreadback`/`kwrite64_exact_blocked`,\r\n  `tr_write64_exact_noreadback`/`tr_write64_exact_blocked`) wired into\r\n  RemoteCall TRO/mutex/guard/AST handoffs; exact-write scratch deferred on\r\n  socket paths; MTE selftest read-only safe mode; dead legacy Duo overlay\r\n  files (`terminus_remote_call.*`, `terminus_worker_io.*`, `terminus_stub.h`)\r\n  removed.\r\n- `laramgr.swift`: foreground resume always routed off-main via\r\n  `resumeAfterBackground()`/`cleanupQueue`; background suspend restores the\r\n  socket queue first with a bounded ANE drain (3s).\r\n\r\n## Verification (24A435, iPhone17,5, 39-bit, non-MTE)\r\n\r\nDefault 39-bit classic path (`-slideclear -lifetest -lifetestnsbar -terminusselftest`):\r\n- cold pin 1469 ms, proc anchor 41 ms, init 1885 ms, socket carrier active,\r\n  queue_restored=1, selftest rc=0, RemoteCall getpid=529, NSBar apply/update/stop\r\n  1/1/1, no panic, exit 0.\r\n- clone transport available `subtype=9 arch=h17 token=h17g (direct preferred)`;\r\n  native templates `f2leak_tpl/leak23` selected.\r\n\r\nForced `-terminusbulk` (ANE-direct + persistent bulk on 24A435):\r\n- runtime direct=1 bulk=1 carrier=ane-direct, selftest rc=0, libkrw selftest\r\n  rc=0, lifecycle foreground resume off-main preserved context, exit 0.\r\n\r\n## Caveats / not verified on hardware\r\n- **No 42-bit/MTE hardware available (A19 Pro / iPhone18,x/19,x)**. The\r\n  42-bit/MTE beta-4 ANE-direct + persistent bulk path, aperture branch, MTE tag\r\n  preservation, H18 freeze-pointer repair, bulk restorePending and blocked\r\n  writes were verified by static/offline review and compile only, not on\r\n  device.\r\n- Forced `-terminusdirect` on 24A435 (39-bit redirect) reached\r\n  `direct=1 bulk=0 carrier=ane-direct` but the test process ended with\r\n  signal 9; treat forced direct on 39-bit as experimental. Default 39-bit and\r\n  forced `-terminusbulk` passed.\r\n- H13/24A446 pre-init benign KASLR helper still uses its existing path; clone\r\n  transport is wired for the runtime/classic path and profile-driven.\r\n\r\n## SHA-256\r\n`09ba09d4851863244eb30cf246d33254373c2d0b7b399775c820b31c45de06c2  lara-f2.ipa`",
-      "iconURL": "https://pic2.ziyuan.wang/user/sakura/2026/12/lara_cdfe1eb55ef41.webp",
-      "version": "2.0.3",
-      "versionDate": "2026-12-28T20:04:25Z",
-      "versionDescription": "# v2.0.3-terminus — hybrid smart port (audit 190)\r\n\r\nOff-main prerelease on `terminus-only` (main/release untouched).\r\n\r\n## What changed\r\n\r\n### 39-bit classic path restored (lara main v1.1.3 proven primitive)\r\n- Restored F2 sel0/23-op templates + profile-driven socket carrier + H12/H13\r\n  clone transport (`f2leak_tpl*.hwx`, `leak23*.hwx`, `terminus_backend.*`).\r\n- Clone architecture is profile-driven (`clone_architecture` preferred, subtype\r\n  fallback); direct remains preferred when available.\r\n- Terminus runtime is reserved for 42-bit/MTE and explicit\r\n  `-terminusdirect` / `-terminusbulk` on 39-bit.\r\n\r\n### 42-bit/MTE path — Cyanide-terminus beta-4 policy + selected beta-5 fixes\r\n- Default is ANE-direct with a persistent acknowledged bulk session kept open\r\n  for the session (no close-after-init). Socket carrier is opt-in\r\n  (`-terminussocket`) only, and `socket_compatible=false` is accepted.\r\n- Kept safe beta-5 fixes: 42-bit MTE tag preservation, H18 freeze-pointer MTE\r\n  repair, S9 carrier proof, live RemoteCall layout resolver, XNU\r\n  exception-handler teardown / machine-flag restore.\r\n- Audit 190 P0/P1: aperture `0xfffffd...` accepted only on 42-bit while the\r\n  39-bit band is rejected on 42-bit; bulk `restorePending` state retains the\r\n  context until both caches verify restored; bounded cleanup ordering restores\r\n  socket queue/close before ANE drain; template catalog hash cached;\r\n  `-terminusdirect`/`-terminusbulk` wired; no-readback/blocked exact writes\r\n  (`kwrite64_exact_noreadback`/`kwrite64_exact_blocked`,\r\n  `tr_write64_exact_noreadback`/`tr_write64_exact_blocked`) wired into\r\n  RemoteCall TRO/mutex/guard/AST handoffs; exact-write scratch deferred on\r\n  socket paths; MTE selftest read-only safe mode; dead legacy Duo overlay\r\n  files (`terminus_remote_call.*`, `terminus_worker_io.*`, `terminus_stub.h`)\r\n  removed.\r\n- `laramgr.swift`: foreground resume always routed off-main via\r\n  `resumeAfterBackground()`/`cleanupQueue`; background suspend restores the\r\n  socket queue first with a bounded ANE drain (3s).\r\n\r\n## Verification (24A435, iPhone17,5, 39-bit, non-MTE)\r\n\r\nDefault 39-bit classic path (`-slideclear -lifetest -lifetestnsbar -terminusselftest`):\r\n- cold pin 1469 ms, proc anchor 41 ms, init 1885 ms, socket carrier active,\r\n  queue_restored=1, selftest rc=0, RemoteCall getpid=529, NSBar apply/update/stop\r\n  1/1/1, no panic, exit 0.\r\n- clone transport available `subtype=9 arch=h17 token=h17g (direct preferred)`;\r\n  native templates `f2leak_tpl/leak23` selected.\r\n\r\nForced `-terminusbulk` (ANE-direct + persistent bulk on 24A435):\r\n- runtime direct=1 bulk=1 carrier=ane-direct, selftest rc=0, libkrw selftest\r\n  rc=0, lifecycle foreground resume off-main preserved context, exit 0.\r\n\r\n## Caveats / not verified on hardware\r\n- **No 42-bit/MTE hardware available (A19 Pro / iPhone18,x/19,x)**. The\r\n  42-bit/MTE beta-4 ANE-direct + persistent bulk path, aperture branch, MTE tag\r\n  preservation, H18 freeze-pointer repair, bulk restorePending and blocked\r\n  writes were verified by static/offline review and compile only, not on\r\n  device.\r\n- Forced `-terminusdirect` on 24A435 (39-bit redirect) reached\r\n  `direct=1 bulk=0 carrier=ane-direct` but the test process ended with\r\n  signal 9; treat forced direct on 39-bit as experimental. Default 39-bit and\r\n  forced `-terminusbulk` passed.\r\n- H13/24A446 pre-init benign KASLR helper still uses its existing path; clone\r\n  transport is wired for the runtime/classic path and profile-driven.\r\n\r\n## SHA-256\r\n`09ba09d4851863244eb30cf246d33254373c2d0b7b399775c820b31c45de06c2  lara-f2.ipa`",
-      "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v2.0.3-terminus/lara-f2.ipa",
-      "size": 15665715,
-      "versions": [
-        {
-          "version": "2.0.3",
-          "date": "2026-12-28T20:04:25Z",
-          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v2.0.3-terminus/lara-f2.ipa",
-          "size": 15665715,
-          "localizedDescription": "# v2.0.3-terminus — hybrid smart port (audit 190)\r\n\r\nOff-main prerelease on `terminus-only` (main/release untouched).\r\n\r\n## What changed\r\n\r\n### 39-bit classic path restored (lara main v1.1.3 proven primitive)\r\n- Restored F2 sel0/23-op templates + profile-driven socket carrier + H12/H13\r\n  clone transport (`f2leak_tpl*.hwx`, `leak23*.hwx`, `terminus_backend.*`).\r\n- Clone architecture is profile-driven (`clone_architecture` preferred, subtype\r\n  fallback); direct remains preferred when available.\r\n- Terminus runtime is reserved for 42-bit/MTE and explicit\r\n  `-terminusdirect` / `-terminusbulk` on 39-bit.\r\n\r\n### 42-bit/MTE path — Cyanide-terminus beta-4 policy + selected beta-5 fixes\r\n- Default is ANE-direct with a persistent acknowledged bulk session kept open\r\n  for the session (no close-after-init). Socket carrier is opt-in\r\n  (`-terminussocket`) only, and `socket_compatible=false` is accepted.\r\n- Kept safe beta-5 fixes: 42-bit MTE tag preservation, H18 freeze-pointer MTE\r\n  repair, S9 carrier proof, live RemoteCall layout resolver, XNU\r\n  exception-handler teardown / machine-flag restore.\r\n- Audit 190 P0/P1: aperture `0xfffffd...` accepted only on 42-bit while the\r\n  39-bit band is rejected on 42-bit; bulk `restorePending` state retains the\r\n  context until both caches verify restored; bounded cleanup ordering restores\r\n  socket queue/close before ANE drain; template catalog hash cached;\r\n  `-terminusdirect`/`-terminusbulk` wired; no-readback/blocked exact writes\r\n  (`kwrite64_exact_noreadback`/`kwrite64_exact_blocked`,\r\n  `tr_write64_exact_noreadback`/`tr_write64_exact_blocked`) wired into\r\n  RemoteCall TRO/mutex/guard/AST handoffs; exact-write scratch deferred on\r\n  socket paths; MTE selftest read-only safe mode; dead legacy Duo overlay\r\n  files (`terminus_remote_call.*`, `terminus_worker_io.*`, `terminus_stub.h`)\r\n  removed.\r\n- `laramgr.swift`: foreground resume always routed off-main via\r\n  `resumeAfterBackground()`/`cleanupQueue`; background suspend restores the\r\n  socket queue first with a bounded ANE drain (3s).\r\n\r\n## Verification (24A435, iPhone17,5, 39-bit, non-MTE)\r\n\r\nDefault 39-bit classic path (`-slideclear -lifetest -lifetestnsbar -terminusselftest`):\r\n- cold pin 1469 ms, proc anchor 41 ms, init 1885 ms, socket carrier active,\r\n  queue_restored=1, selftest rc=0, RemoteCall getpid=529, NSBar apply/update/stop\r\n  1/1/1, no panic, exit 0.\r\n- clone transport available `subtype=9 arch=h17 token=h17g (direct preferred)`;\r\n  native templates `f2leak_tpl/leak23` selected.\r\n\r\nForced `-terminusbulk` (ANE-direct + persistent bulk on 24A435):\r\n- runtime direct=1 bulk=1 carrier=ane-direct, selftest rc=0, libkrw selftest\r\n  rc=0, lifecycle foreground resume off-main preserved context, exit 0.\r\n\r\n## Caveats / not verified on hardware\r\n- **No 42-bit/MTE hardware available (A19 Pro / iPhone18,x/19,x)**. The\r\n  42-bit/MTE beta-4 ANE-direct + persistent bulk path, aperture branch, MTE tag\r\n  preservation, H18 freeze-pointer repair, bulk restorePending and blocked\r\n  writes were verified by static/offline review and compile only, not on\r\n  device.\r\n- Forced `-terminusdirect` on 24A435 (39-bit redirect) reached\r\n  `direct=1 bulk=0 carrier=ane-direct` but the test process ended with\r\n  signal 9; treat forced direct on 39-bit as experimental. Default 39-bit and\r\n  forced `-terminusbulk` passed.\r\n- H13/24A446 pre-init benign KASLR helper still uses its existing path; clone\r\n  transport is wired for the runtime/classic path and profile-driven.\r\n\r\n## SHA-256\r\n`09ba09d4851863244eb30cf246d33254373c2d0b7b399775c820b31c45de06c2  lara-f2.ipa`"
-        }
-      ]
-    },
-    {
-      "name": "FilzaJailed27",
-      "bundleIdentifier": "com.34306.filza5",
-      "developerName": "34306",
-      "subtitle": "Filza 文件管理器",
-      "localizedDescription": "**New kernel engine**\n- The iOS 27.0 – 27.2.1 path now uses the Terminus engine as published upstream on 2026-12-27 (814da9c). It works out the kernel and model layout on the device instead of from a table of devices, has models for more Neural Engine generations (A14 among them), and on iPhones with A13 – A18 it switches to a socket-based read/write after set-up, which does not need the Neural Engine for each operation.\n- A kernelcache that an earlier version downloaded is reused; nothing is downloaded again.\n\n**App bundles**\n- Writing into `/var/containers/Bundle/Application/...` is enabled on every device where the new engine writes in one step or through zero only. That now includes A13 – A18 on all supported versions (they were off in 3.7.3). It is still refused, with a message, where the write is not known to be clean.\n\n**Tested**\n- iPad Pro M5, iOS 27.0: sandbox tokens, ownership of root-owned folders (and handing them back), paste and move into an app bundle, the name window closing again.\n- **Not tested by me: any iPhone.** The socket path (A13 – A18) and the A14 models come from upstream and have not run on my devices with this build. If 3.8 fails where 3.7.3 worked, please open an issue with the log and go back to 3.7.3.\n\nDo not close Filza while it is working on a protected folder (a second or two after a paste or delete there): an interrupted kernel session can hang the next one until a reboot, and on A13 – A18 it can restart the phone.",
-      "iconURL": "https://pic2.ziyuan.wang/user/sakura/2026/12/doc_iconfz_320_c258d62223f55.webp",
-      "version": "5.0.1",
-      "versionDate": "2026-12-28T12:06:57Z",
-      "versionDescription": "**New kernel engine**\n- The iOS 27.0 – 27.2.1 path now uses the Terminus engine as published upstream on 2026-12-27 (814da9c). It works out the kernel and model layout on the device instead of from a table of devices, has models for more Neural Engine generations (A14 among them), and on iPhones with A13 – A18 it switches to a socket-based read/write after set-up, which does not need the Neural Engine for each operation.\n- A kernelcache that an earlier version downloaded is reused; nothing is downloaded again.\n\n**App bundles**\n- Writing into `/var/containers/Bundle/Application/...` is enabled on every device where the new engine writes in one step or through zero only. That now includes A13 – A18 on all supported versions (they were off in 3.7.3). It is still refused, with a message, where the write is not known to be clean.\n\n**Tested**\n- iPad Pro M5, iOS 27.0: sandbox tokens, ownership of root-owned folders (and handing them back), paste and move into an app bundle, the name window closing again.\n- **Not tested by me: any iPhone.** The socket path (A13 – A18) and the A14 models come from upstream and have not run on my devices with this build. If 3.8 fails where 3.7.3 worked, please open an issue with the log and go back to 3.7.3.\n\nDo not close Filza while it is working on a protected folder (a second or two after a paste or delete there): an interrupted kernel session can hang the next one until a reboot, and on A13 – A18 it can restart the phone.",
-      "downloadURL": "https://github.com/34306/FilzaJailed27/releases/download/3.8/FilzaJailed27.ipa",
-      "size": 21285184,
-      "versions": [
-        {
-          "version": "5.0.1",
-          "date": "2026-12-28T12:06:57Z",
-          "downloadURL": "https://github.com/34306/FilzaJailed27/releases/download/3.8/FilzaJailed27.ipa",
-          "size": 21285184,
-          "localizedDescription": "**New kernel engine**\n- The iOS 27.0 – 27.2.1 path now uses the Terminus engine as published upstream on 2026-12-27 (814da9c). It works out the kernel and model layout on the device instead of from a table of devices, has models for more Neural Engine generations (A14 among them), and on iPhones with A13 – A18 it switches to a socket-based read/write after set-up, which does not need the Neural Engine for each operation.\n- A kernelcache that an earlier version downloaded is reused; nothing is downloaded again.\n\n**App bundles**\n- Writing into `/var/containers/Bundle/Application/...` is enabled on every device where the new engine writes in one step or through zero only. That now includes A13 – A18 on all supported versions (they were off in 3.7.3). It is still refused, with a message, where the write is not known to be clean.\n\n**Tested**\n- iPad Pro M5, iOS 27.0: sandbox tokens, ownership of root-owned folders (and handing them back), paste and move into an app bundle, the name window closing again.\n- **Not tested by me: any iPhone.** The socket path (A13 – A18) and the A14 models come from upstream and have not run on my devices with this build. If 3.8 fails where 3.7.3 worked, please open an issue with the log and go back to 3.7.3.\n\nDo not close Filza while it is working on a protected folder (a second or two after a paste or delete there): an interrupted kernel session can hang the next one until a reboot, and on A13 – A18 it can restart the phone."
-        }
-      ]
-    },
-    {
-      "name": "GlassKing",
-      "bundleIdentifier": "com.talltze.glassking",
-      "developerName": "talltze",
-      "subtitle": "GlassKing",
-      "localizedDescription": "## 更新亮点（v1.2.2 · Build 5）\r\n\r\n### 1. 系统页 `SpringBoard` 写权限真实探测与透明反馈\r\n- **无损权限探测**：自动探测 `com.apple.springboard.plist` 实际写入权限。在沙盒 / `hotd0g` 环境下遇到 `EPERM` 只读限制时，顶部清晰显示 **`沙盒只读`** 徽章与说明提示，所有仅由 SpringBoard 读取的 `SB*` 选项自动标注 **`需无沙盒`** 并禁用，避免“日志显示写入成功但重启无效”的误导；无沙盒 / TrollStore 环境自动显示 **`SpringBoard 可写`** 并解锁全部选项。\r\n- **底层写入与缓存同步加固**：改为 POSIX 原地写入（保留文件 inode），配合最多 4 轮延迟回读稳态校验，同时刷新 `kCFPreferencesAnyApplication`、`\".GlobalPreferences\"` 与 `\"com.apple.springboard\"` 偏好缓存及已存在的 Managed Preferences 副本，日志逐文件如实反馈结果。\r\n- **保留全部可用项**：所有写入 `.GlobalPreferences.plist` 的开关与滑块（强制开启老 App 三键、外圈折射亮边、HDR 刺眼高光、三组悬浮玻璃光学滑块、`UISolariumForceFallback` 等）继续完整可用，并修正 `DisableSolarium` 在 iOS 27 已移除的提示说明。\r\n\r\n### 2. 新增「注销桌面（刷新 SpringBoard）」按钮\r\n- 在系统页底部操作区新增液态玻璃样式的 **`注销桌面（刷新 SpringBoard）`** 按钮，并在“应用更改”成功后提供 **`立即注销桌面`** 快捷入口。\r\n- 基于 GPL-3.0 开源项目 **NeoSpring**（`rooootdev` / `neonmodder123` / `skadz108`）实现 WebKit 软注销，附带二次确认弹窗、取消按钮与 20 秒超时兜底提示，并已在应用内致谢页与开源声明文件中补充完整署名。\r\n\r\n\r\n---\r\n\r\n## 产物校验与安装说明\r\n- **文件名**：`GlassKing.ipa`（6.70 MB / `7,022,192` 字节）\r\n- **SHA-256**：`fa4ca980a190bbc2ebc3c8c792daafb2f018008bf1bbdb4aa546c11ab517276e`\r\n- **适配系统与设备**：iOS、iPadOS 26.0 及以上\r\n- **重签提示**：使用 SideStore / LiveContainer / 个人或企业证书重签时，保持权限（Entitlements）默认留空即可。\r\n\r\n> 项目主页：https://github.com/talltze/GlassKing ｜ CoolApk主页：[@温度不迷茫](http://www.coolapk.com/u/1514409)",
-      "iconURL": "https://pic2.ziyuan.wang/user/sakura/2026/12/GlassKing_360f9e5c008de.webp",
-      "version": "1.2.2",
-      "versionDate": "2026-12-28T14:35:06Z",
-      "versionDescription": "## 更新亮点（v1.2.2 · Build 5）\r\n\r\n### 1. 系统页 `SpringBoard` 写权限真实探测与透明反馈\r\n- **无损权限探测**：自动探测 `com.apple.springboard.plist` 实际写入权限。在沙盒 / `hotd0g` 环境下遇到 `EPERM` 只读限制时，顶部清晰显示 **`沙盒只读`** 徽章与说明提示，所有仅由 SpringBoard 读取的 `SB*` 选项自动标注 **`需无沙盒`** 并禁用，避免“日志显示写入成功但重启无效”的误导；无沙盒 / TrollStore 环境自动显示 **`SpringBoard 可写`** 并解锁全部选项。\r\n- **底层写入与缓存同步加固**：改为 POSIX 原地写入（保留文件 inode），配合最多 4 轮延迟回读稳态校验，同时刷新 `kCFPreferencesAnyApplication`、`\".GlobalPreferences\"` 与 `\"com.apple.springboard\"` 偏好缓存及已存在的 Managed Preferences 副本，日志逐文件如实反馈结果。\r\n- **保留全部可用项**：所有写入 `.GlobalPreferences.plist` 的开关与滑块（强制开启老 App 三键、外圈折射亮边、HDR 刺眼高光、三组悬浮玻璃光学滑块、`UISolariumForceFallback` 等）继续完整可用，并修正 `DisableSolarium` 在 iOS 27 已移除的提示说明。\r\n\r\n### 2. 新增「注销桌面（刷新 SpringBoard）」按钮\r\n- 在系统页底部操作区新增液态玻璃样式的 **`注销桌面（刷新 SpringBoard）`** 按钮，并在“应用更改”成功后提供 **`立即注销桌面`** 快捷入口。\r\n- 基于 GPL-3.0 开源项目 **NeoSpring**（`rooootdev` / `neonmodder123` / `skadz108`）实现 WebKit 软注销，附带二次确认弹窗、取消按钮与 20 秒超时兜底提示，并已在应用内致谢页与开源声明文件中补充完整署名。\r\n\r\n\r\n---\r\n\r\n## 产物校验与安装说明\r\n- **文件名**：`GlassKing.ipa`（6.70 MB / `7,022,192` 字节）\r\n- **SHA-256**：`fa4ca980a190bbc2ebc3c8c792daafb2f018008bf1bbdb4aa546c11ab517276e`\r\n- **适配系统与设备**：iOS、iPadOS 26.0 及以上\r\n- **重签提示**：使用 SideStore / LiveContainer / 个人或企业证书重签时，保持权限（Entitlements）默认留空即可。\r\n\r\n> 项目主页：https://github.com/talltze/GlassKing ｜ CoolApk主页：[@温度不迷茫](http://www.coolapk.com/u/1514409)",
-      "downloadURL": "https://github.com/talltze/GlassKing/releases/download/v1.2.2/GlassKing.ipa",
-      "size": 7022192,
-      "versions": [
-        {
-          "version": "1.2.2",
-          "date": "2026-12-28T14:35:06Z",
-          "downloadURL": "https://github.com/talltze/GlassKing/releases/download/v1.2.2/GlassKing.ipa",
-          "size": 7022192,
-          "localizedDescription": "## 更新亮点（v1.2.2 · Build 5）\r\n\r\n### 1. 系统页 `SpringBoard` 写权限真实探测与透明反馈\r\n- **无损权限探测**：自动探测 `com.apple.springboard.plist` 实际写入权限。在沙盒 / `hotd0g` 环境下遇到 `EPERM` 只读限制时，顶部清晰显示 **`沙盒只读`** 徽章与说明提示，所有仅由 SpringBoard 读取的 `SB*` 选项自动标注 **`需无沙盒`** 并禁用，避免“日志显示写入成功但重启无效”的误导；无沙盒 / TrollStore 环境自动显示 **`SpringBoard 可写`** 并解锁全部选项。\r\n- **底层写入与缓存同步加固**：改为 POSIX 原地写入（保留文件 inode），配合最多 4 轮延迟回读稳态校验，同时刷新 `kCFPreferencesAnyApplication`、`\".GlobalPreferences\"` 与 `\"com.apple.springboard\"` 偏好缓存及已存在的 Managed Preferences 副本，日志逐文件如实反馈结果。\r\n- **保留全部可用项**：所有写入 `.GlobalPreferences.plist` 的开关与滑块（强制开启老 App 三键、外圈折射亮边、HDR 刺眼高光、三组悬浮玻璃光学滑块、`UISolariumForceFallback` 等）继续完整可用，并修正 `DisableSolarium` 在 iOS 27 已移除的提示说明。\r\n\r\n### 2. 新增「注销桌面（刷新 SpringBoard）」按钮\r\n- 在系统页底部操作区新增液态玻璃样式的 **`注销桌面（刷新 SpringBoard）`** 按钮，并在“应用更改”成功后提供 **`立即注销桌面`** 快捷入口。\r\n- 基于 GPL-3.0 开源项目 **NeoSpring**（`rooootdev` / `neonmodder123` / `skadz108`）实现 WebKit 软注销，附带二次确认弹窗、取消按钮与 20 秒超时兜底提示，并已在应用内致谢页与开源声明文件中补充完整署名。\r\n\r\n\r\n---\r\n\r\n## 产物校验与安装说明\r\n- **文件名**：`GlassKing.ipa`（6.70 MB / `7,022,192` 字节）\r\n- **SHA-256**：`fa4ca980a190bbc2ebc3c8c792daafb2f018008bf1bbdb4aa546c11ab517276e`\r\n- **适配系统与设备**：iOS、iPadOS 26.0 及以上\r\n- **重签提示**：使用 SideStore / LiveContainer / 个人或企业证书重签时，保持权限（Entitlements）默认留空即可。\r\n\r\n> 项目主页：https://github.com/talltze/GlassKing ｜ CoolApk主页：[@温度不迷茫](http://www.coolapk.com/u/1514409)"
         }
       ]
     }
