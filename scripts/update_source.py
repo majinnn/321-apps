@@ -37,6 +37,27 @@ REPOSITORIES = (
     ("soci-art", "3uFPSync-iOS", "3u 授权同步工具"),
 )
 
+# Optional app-specific icon URLs. Leave an app out to use its GitHub owner's avatar.
+# Use a public direct image URL (for example, a PNG hosted in this repository).
+ICON_URLS = {
+    ("huami1314", "WCLab"): "https://pic2.ziyuan.wang/user/sakura/2026/12/wclab_9f3d66e53c88e.webp",
+    ("kolbicz", "WQFiles"): "https://pic2.ziyuan.wang/user/sakura/2026/12/AppIcon76x76@2x~ipad_e5eca0fd0037d.png",
+    ("huami1314", "mloc"): "https://pic2.ziyuan.wang/user/sakura/2026/12/wloc-icon_517b8ea7cdd28.webp",
+    ("VincentGan260", "GlassForSlabs"): "https://pic2.ziyuan.wang/user/sakura/2026/12/GlassForSlabs_39f75c84d6dd4.png",
+    ("LinkPass888", "placard"): "https://pic2.ziyuan.wang/user/sakura/2026/12/app-icon_55c7e6ca5a8c4.webp",
+    ("huami1314", "BattLab"): "https://pic2.ziyuan.wang/user/sakura/2026/12/107_cbaa925684386.png",
+    ("123huaiyy", "LiveContainer-Ultimate"): "https://pic2.ziyuan.wang/user/sakura/2026/12/livecontainer_icon_52a6cb6e6a411.webp",
+    ("LinkPass888", "AirBeep"): "https://pic2.ziyuan.wang/user/sakura/2026/12/AppIcon76x76@2x~ipad (3)_10d8718d79c70.png",
+    ("and101", "RedditFilter"): "https://pic2.ziyuan.wang/user/sakura/2026/12/reddit-appicon_bb895cce3d126.webp",
+    ("adnan120hz", "WorkTweaks"): "https://pic2.ziyuan.wang/user/sakura/2026/12/icon-rounded_c46c9f5484126.webp",
+    ("Kianuni", "Camlo"): "https://pic2.ziyuan.wang/user/sakura/2026/12/PreviewIcon_c96aca42ab3b6.webp",
+    ("missuo", "kumone"): "https://pic2.ziyuan.wang/user/sakura/2026/12/yunicon_a42b31920ffd3.png",
+    ("copymuse", "iReloc"): "https://pic2.ziyuan.wang/user/sakura/2026/12/icon_fb1960f679e91.png",
+    ("FrizzleM", "SideInstaller"): "https://pic2.ziyuan.wang/user/sakura/2026/12/favicon-192_2506f62759ffa.webp",
+    ("Reukix", "Reloc"): "https://pic2.ziyuan.wang/user/sakura/2026/12/icon_21f31305b1c2b.png",
+    ("soci-art", "3uFPSync-iOS"): "https://pic2.ziyuan.wang/user/sakura/2026/12/icon_fb250cdb395e3.webp",
+}
+
 
 def request_json(url: str):
     token = os.environ.get("GITHUB_TOKEN")
@@ -104,7 +125,7 @@ def latest_ipa(owner: str, repo: str) -> dict | None:
     published = release.get("published_at") or datetime.now(timezone.utc).isoformat()
     description = (release.get("body") or "").strip() or repo
     size = int(asset.get("size", 0))
-    icon_url = f"https://github.com/{owner}.png?size=512"
+    icon_url = ICON_URLS.get((owner, repo)) or f"https://github.com/{owner}.png?size=512"
     return {
         "name": repo,
         "bundleIdentifier": bundle_id,

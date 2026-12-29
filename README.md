@@ -27,6 +27,15 @@ The source is served through jsDelivr at `https://cdn.jsdelivr.net/gh/majinnn/32
 
 The workflow reads the release asset itself to get the IPA's `CFBundleIdentifier` and `CFBundleShortVersionString`, so those fields do not need to be guessed. It downloads each IPA during the workflow run but does not copy IPA files into this repository; the source points to the upstream GitHub Release asset.
 
-Each app entry includes the required `iconURL` and `localizedDescription` fields, along with legacy top-level version fields for broader source-reader compatibility. The current icon URL uses the developer's GitHub avatar; replace it with an app-specific direct image URL if you want individual app icons. IPA download links still point to the upstream GitHub Releases.
+Each app entry includes the required `iconURL` and `localizedDescription` fields, along with legacy top-level version fields for broader source-reader compatibility. To assign individual icons, add entries to `ICON_URLS` in `scripts/update_source.py`, using `(GitHub owner, repository)` as the key and a public direct image URL as the value. For example:
+
+```python
+ICON_URLS = {
+    ("huami1314", "WCLab"): "https://cdn.jsdelivr.net/gh/majinnn/321-apps@main/icons/wclab.png",
+    ("LinkPass888", "AirBeep"): "https://cdn.jsdelivr.net/gh/majinnn/321-apps@main/icons/airbeep.png",
+}
+```
+
+If a project is not in `ICON_URLS`, its entry uses the developer's GitHub avatar. To host custom icons in this repository, add the image files under `icons/` and use their jsDelivr URLs as shown above. After editing the map and adding the files, run the GitHub Actions workflow to regenerate `apps.json`. IPA download links still point to upstream GitHub Releases.
 
 The update script is in [`scripts/update_source.py`](scripts/update_source.py). Its `REPOSITORIES` list tracks WCLab, GestaltX, WQFiles, mloc, GlassForSlabs, Placard, BattLab, LiveContainer-Ultimate, AirBeep, RedditFilter, WorkTweaks, Camlo, kumone, iReloc, SideInstaller, Reloc, and 3uFPSync-iOS. Entries without a published IPA release are skipped so they cannot block the other apps.
