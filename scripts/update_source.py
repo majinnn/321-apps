@@ -172,6 +172,9 @@ def main() -> None:
     if not apps:
         raise RuntimeError("No apps with downloadable IPA assets were found; refusing to publish an empty source")
 
+    # Keep the most recently released apps at the top of the source.
+    apps.sort(key=lambda app: app["versionDate"], reverse=True)
+
     source = {
         "name": "321-apps",
         "identifier": "io.github.majinnn.321-apps",

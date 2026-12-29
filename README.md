@@ -1,6 +1,6 @@
 # 321-apps
 
-This repository publishes an AltStore-compatible source for SideStore. A GitHub Actions workflow checks the latest GitHub Releases for the configured projects every six hours, reads each IPA's actual bundle ID and marketing version, and updates `apps.json` when releases change. A project is listed only when its latest published release has a downloadable `.ipa`; projects without a published IPA are reported as skipped in the Action log.
+This repository publishes an AltStore-compatible source for SideStore. A GitHub Actions workflow checks the latest GitHub Releases for the configured projects every six hours, reads each IPA's actual bundle ID and marketing version, and updates `apps.json` when releases change. Apps are sorted by release date, newest first. A project is listed only when its latest published release has a downloadable `.ipa`; projects without a published IPA are reported as skipped in the Action log.
 
 ## Add to SideStore
 
