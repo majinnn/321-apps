@@ -1,41 +1,36 @@
 # 321-apps
 
-This repository publishes an AltStore-compatible source for SideStore. A GitHub Actions workflow checks the latest GitHub Releases for the configured projects every six hours, reads each IPA's actual bundle ID and marketing version, and updates `apps.json` when releases change. Apps are sorted by release date, newest first. A project is listed only when its latest published release has a downloadable `.ipa`; projects without a published IPA are reported as skipped in the Action log.
+软件源地址：<https://cdn.jsdelivr.net/gh/majinnn/321-apps@main/apps.json>
 
-## Add to SideStore
+## 已收录开源应用
 
-After pushing this repository to GitHub, add this URL in SideStore → Sources → `+`:
-
-```text
-https://cdn.jsdelivr.net/gh/majinnn/321-apps@main/apps.json
-```
-
-You can also use the one-tap URL:
-
-```text
-sidestore://source?url=https://cdn.jsdelivr.net/gh/majinnn/321-apps@main/apps.json
-```
-
-The source is served through jsDelivr at `https://cdn.jsdelivr.net/gh/majinnn/321-apps@main/apps.json` so clients do not need to fetch the JSON directly from GitHub.
-
-## First run
-
-1. Push this repository to GitHub.
-2. In the repository, open **Settings → Actions → General → Workflow permissions** and allow read and write access to the repository contents. The workflow also declares `contents: write`.
-3. Open **Actions → Update 321-apps source → Run workflow** to generate the first populated source immediately. It then runs every six hours.
-4. If the run fails because a release has no IPA, check that the upstream project's latest non-draft, non-prerelease Release contains a `.ipa` asset. TrollStore `.tipa` files are intentionally ignored.
-
-The workflow reads the release asset itself to get the IPA's `CFBundleIdentifier` and `CFBundleShortVersionString`, so those fields do not need to be guessed. It downloads each IPA during the workflow run but does not copy IPA files into this repository; the source points to the upstream GitHub Release asset.
-
-Each app entry includes the required `iconURL` and `localizedDescription` fields, along with legacy top-level version fields for broader source-reader compatibility. To assign individual icons, add entries to `ICON_URLS` in `scripts/update_source.py`, using `(GitHub owner, repository)` as the key and a public direct image URL as the value. For example:
-
-```python
-ICON_URLS = {
-    ("huami1314", "WCLab"): "https://cdn.jsdelivr.net/gh/majinnn/321-apps@main/icons/wclab.png",
-    ("LinkPass888", "AirBeep"): "https://cdn.jsdelivr.net/gh/majinnn/321-apps@main/icons/airbeep.png",
-}
-```
-
-If a project is not in `ICON_URLS`, its entry uses the developer's GitHub avatar. To host custom icons in this repository, add the image files under `icons/` and use their jsDelivr URLs as shown above. After editing the map and adding the files, run the GitHub Actions workflow to regenerate `apps.json`. IPA download links still point to upstream GitHub Releases.
-
-The update script is in [`scripts/update_source.py`](scripts/update_source.py). Its `REPOSITORIES` list tracks WCLab, GestaltX, WQFiles, mloc, GlassForSlabs, Placard, BattLab, LiveContainer-Ultimate, AirBeep, RedditFilter, WorkTweaks, Camlo, kumone, iReloc, SideInstaller, Reloc, 3uFPSync-iOS, ipadn, Awe, lara-f2, FilzaJailed27, and GlassKing. Entries without a published IPA release are skipped so they cannot block the other apps.
+- [WCLab](https://github.com/huami1314/WCLab)
+- [GestaltX](https://github.com/huami1314/GestaltX)
+- [WQFiles](https://github.com/kolbicz/WQFiles)
+- [mloc](https://github.com/huami1314/mloc)
+- [GlassForSlabs](https://github.com/VincentGan260/GlassForSlabs)
+- [Placard](https://github.com/LinkPass888/placard)
+- [BattLab](https://github.com/huami1314/BattLab)
+- [LiveContainer-Ultimate](https://github.com/123huaiyy/LiveContainer-Ultimate)
+- [AirBeep](https://github.com/LinkPass888/AirBeep)
+- [RedditFilter](https://github.com/and101/RedditFilter)
+- [WorkTweaks](https://github.com/adnan120hz/WorkTweaks)
+- [Camlo](https://github.com/Kianuni/Camlo)
+- [kumone](https://github.com/missuo/kumone)
+- [iReloc](https://github.com/copymuse/iReloc)
+- [SideInstaller](https://github.com/FrizzleM/SideInstaller)
+- [Reloc](https://github.com/Reukix/Reloc)
+- [3uFPSync-iOS](https://github.com/soci-art/3uFPSync-iOS)
+- [ipadn](https://github.com/mengangs/ipadn)
+- [Awe](https://github.com/huami1314/Awe)
+- [lara-f2](https://github.com/Ping-2o/lara-f2)
+- [FilzaJailed27](https://github.com/34306/FilzaJailed27)
+- [GlassKing](https://github.com/talltze/GlassKing)
+- [CarEdit](https://github.com/TrollStoreX/CarEdit)
+- [Facet](https://github.com/huami1314/Facet)
+- [Cyanide-terminus](https://github.com/kolbicz/Cyanide-terminus)
+- [MyDouyin](https://github.com/margbug01/MyDouyin)
+- [AnimeFlow](https://github.com/openAnimeFlow/AnimeFlow)
+- [Kazumi](https://github.com/Predidit/Kazumi)
+- [LilaShift-3.0](https://github.com/fafa888uk/LilaShift-3.0)
+- [MiniWatts](https://github.com/ResistanceTo/MiniWatts)

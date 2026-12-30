@@ -40,6 +40,14 @@ REPOSITORIES = (
     ("Ping-2o", "lara-f2", "Lara F2"),
     ("34306", "FilzaJailed27", "Filza 文件管理器"),
     ("talltze", "GlassKing", "GlassKing"),
+    ("TrollStoreX", "CarEdit", "CarEdit"),
+    ("huami1314", "Facet", "Facet"),
+    ("kolbicz", "Cyanide-terminus", "Cyanide 终端"),
+    ("margbug01", "MyDouyin", "MyDouyin"),
+    ("openAnimeFlow", "AnimeFlow", "AnimeFlow"),
+    ("Predidit", "Kazumi", "Kazumi"),
+    ("fafa888uk", "LilaShift-3.0", "LilaShift 3.0"),
+    ("ResistanceTo", "MiniWatts", "MiniWatts"),
 )
 
 # Optional app-specific icon URLs. Leave an app out to use its GitHub owner's avatar.
@@ -67,6 +75,19 @@ ICON_URLS = {
     ("Ping-2o", "lara-f2"): "https://pic2.ziyuan.wang/user/sakura/2026/12/lara_cdfe1eb55ef41.webp",
     ("34306", "FilzaJailed27"): "https://pic2.ziyuan.wang/user/sakura/2026/12/doc_iconfz_320_c258d62223f55.webp",
     ("talltze", "GlassKing"): "https://pic2.ziyuan.wang/user/sakura/2026/12/GlassKing_360f9e5c008de.webp",
+    ("TrollStoreX", "CarEdit"): "https://pic2.ziyuan.wang/user/sakura/2026/12/CarEdit_5258ea491f206.webp",
+    ("huami1314", "Facet"): "https://pic2.ziyuan.wang/user/sakura/2026/12/AppIcon_aed7bf35be389.png",
+    ("kolbicz", "Cyanide-terminus"): "https://pic2.ziyuan.wang/user/sakura/2026/12/Cyanide2.0_6d3ed0bd60d82.webp",
+    ("margbug01", "MyDouyin"): "https://pic2.ziyuan.wang/user/sakura/2026/12/mydouyin_653f7afe9ee94.webp",
+    ("openAnimeFlow", "AnimeFlow"): "https://pic2.ziyuan.wang/user/sakura/2026/12/AnimeFlow_7b1f7b940fe13.webp",
+    ("Predidit", "Kazumi"): "https://pic2.ziyuan.wang/user/sakura/2026/12/Kazumi_ios_ba3b91691dca1.webp",
+    ("fafa888uk", "LilaShift-3.0"): "https://pic2.ziyuan.wang/user/sakura/2026/12/LilaShift_c24d1c24e0223.webp",
+    ("ResistanceTo", "MiniWatts"): "https://pic2.ziyuan.wang/user/sakura/2026/12/MiniWatts_aba8dd6ffb6f9.webp",
+}
+
+# Repositories that publish the sideload IPA under a specific release tag.
+RELEASE_TAGS = {
+    ("margbug01", "MyDouyin"): "mobile-latest",
 }
 
 
@@ -112,8 +133,14 @@ def ipa_metadata(ipa_url: str) -> tuple[str, str]:
 
 
 def latest_ipa(owner: str, repo: str) -> dict | None:
+    release_tag = RELEASE_TAGS.get((owner, repo))
+    release_endpoint = (
+        f"https://api.github.com/repos/{owner}/{repo}/releases/tags/{release_tag}"
+        if release_tag
+        else f"https://api.github.com/repos/{owner}/{repo}/releases/latest"
+    )
     try:
-        release = request_json(f"https://api.github.com/repos/{owner}/{repo}/releases/latest")
+        release = request_json(release_endpoint)
     except HTTPError as error:
         if error.code == 404:
             print(f"SKIP {owner}/{repo}: no published GitHub release")
