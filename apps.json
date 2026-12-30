@@ -4,24 +4,68 @@
   "sourceURL": "https://cdn.jsdelivr.net/gh/majinnn/321-apps@main/apps.json",
   "apps": [
     {
+      "name": "3uFPSync-iOS",
+      "bundleIdentifier": "com.sociart.fpsync",
+      "developerName": "soci-art",
+      "subtitle": "3u 授权同步工具",
+      "localizedDescription": "简体中文 | [English](https://github.com/soci-art/3uFPSync-iOS/blob/main/docs/RELEASE-1.1.0-build4.en.md)\n\n> [!WARNING]\n> **此版本为针对 iOS 15/16 系统的修复版本，iOS 17 及以上系统可以忽略。**\n> 遇到问题请提交到仓库 issues：https://github.com/soci-art/3uFPSync-iOS/issues\n\n# 3uFPSync-iOS v1.1.0 (build 4)\n\n## 修复内容\n\n- 修复 iOS 15/16 点击「设备授权 / 重新授权」后 App 闪退的问题（issue #18）\n- 修复 iOS 15/16 安装流程结束时报错退出的问题\n\n## 兼容性\n\n- 最低系统：iOS 15.0\n- iOS 15/16：classic 回环路径（内置回环或 LocalDevVPN，`10.7.0.1:62078` 可达）\n- iOS 17/18/26/27：RSD / RemotePairing；免 VPN 直连需 iOS 26.4+\n- 无线配对：iOS 27\n\n## 已知限制\n\n- 内置回环需要签名带 NetworkExtension 权限（packet-tunnel-provider 与 allow-vpn）；无权限时请用 LocalDevVPN 或其它外部回环\n- 其他账户加密的 IPA 需要填写源 FairPlay 凭证\n- aid 路线已移除\n- iOS 15/16 的 classic 首次授权、TLS ATC 仍在真机验证中\n\n## 校验\n\nSHA-256（`3uFPSync-iOS-1.1.0-build4-unsigned.ipa`，build 4）：\n`3e5d1d91fe4172f37a2d1b29e512149287b605e4c5c8f50785342f4dcd7131c5`",
+      "iconURL": "https://pic2.ziyuan.wang/user/sakura/2026/12/icon_fb250cdb395e3.webp",
+      "version": "1.1.0",
+      "versionDate": "2026-12-30T06:43:18Z",
+      "versionDescription": "简体中文 | [English](https://github.com/soci-art/3uFPSync-iOS/blob/main/docs/RELEASE-1.1.0-build4.en.md)\n\n> [!WARNING]\n> **此版本为针对 iOS 15/16 系统的修复版本，iOS 17 及以上系统可以忽略。**\n> 遇到问题请提交到仓库 issues：https://github.com/soci-art/3uFPSync-iOS/issues\n\n# 3uFPSync-iOS v1.1.0 (build 4)\n\n## 修复内容\n\n- 修复 iOS 15/16 点击「设备授权 / 重新授权」后 App 闪退的问题（issue #18）\n- 修复 iOS 15/16 安装流程结束时报错退出的问题\n\n## 兼容性\n\n- 最低系统：iOS 15.0\n- iOS 15/16：classic 回环路径（内置回环或 LocalDevVPN，`10.7.0.1:62078` 可达）\n- iOS 17/18/26/27：RSD / RemotePairing；免 VPN 直连需 iOS 26.4+\n- 无线配对：iOS 27\n\n## 已知限制\n\n- 内置回环需要签名带 NetworkExtension 权限（packet-tunnel-provider 与 allow-vpn）；无权限时请用 LocalDevVPN 或其它外部回环\n- 其他账户加密的 IPA 需要填写源 FairPlay 凭证\n- aid 路线已移除\n- iOS 15/16 的 classic 首次授权、TLS ATC 仍在真机验证中\n\n## 校验\n\nSHA-256（`3uFPSync-iOS-1.1.0-build4-unsigned.ipa`，build 4）：\n`3e5d1d91fe4172f37a2d1b29e512149287b605e4c5c8f50785342f4dcd7131c5`",
+      "downloadURL": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.1.0-build4/3uFPSync-iOS-1.1.0-build4-unsigned.ipa",
+      "size": 9889961,
+      "versions": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-30T06:43:18Z",
+          "downloadURL": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.1.0-build4/3uFPSync-iOS-1.1.0-build4-unsigned.ipa",
+          "size": 9889961,
+          "localizedDescription": "简体中文 | [English](https://github.com/soci-art/3uFPSync-iOS/blob/main/docs/RELEASE-1.1.0-build4.en.md)\n\n> [!WARNING]\n> **此版本为针对 iOS 15/16 系统的修复版本，iOS 17 及以上系统可以忽略。**\n> 遇到问题请提交到仓库 issues：https://github.com/soci-art/3uFPSync-iOS/issues\n\n# 3uFPSync-iOS v1.1.0 (build 4)\n\n## 修复内容\n\n- 修复 iOS 15/16 点击「设备授权 / 重新授权」后 App 闪退的问题（issue #18）\n- 修复 iOS 15/16 安装流程结束时报错退出的问题\n\n## 兼容性\n\n- 最低系统：iOS 15.0\n- iOS 15/16：classic 回环路径（内置回环或 LocalDevVPN，`10.7.0.1:62078` 可达）\n- iOS 17/18/26/27：RSD / RemotePairing；免 VPN 直连需 iOS 26.4+\n- 无线配对：iOS 27\n\n## 已知限制\n\n- 内置回环需要签名带 NetworkExtension 权限（packet-tunnel-provider 与 allow-vpn）；无权限时请用 LocalDevVPN 或其它外部回环\n- 其他账户加密的 IPA 需要填写源 FairPlay 凭证\n- aid 路线已移除\n- iOS 15/16 的 classic 首次授权、TLS ATC 仍在真机验证中\n\n## 校验\n\nSHA-256（`3uFPSync-iOS-1.1.0-build4-unsigned.ipa`，build 4）：\n`3e5d1d91fe4172f37a2d1b29e512149287b605e4c5c8f50785342f4dcd7131c5`"
+        }
+      ]
+    },
+    {
       "name": "LiveContainer-Ultimate",
       "bundleIdentifier": "com.kdt.livecontainer",
       "developerName": "123huaiyy",
       "subtitle": "LiveContainer 三合一版",
-      "localizedDescription": "- 修复「向 LC 注入模块」与 Add-ons 冲突导致部分模块失效、LCModHub 悬浮球不显示的问题，兼容原来的模块目录。\n- 改进 dylib 和 framework 导入及签名，安装失败时显示具体原因。\n- 美化版新增「跟随系统外观」，可分别选择浅色和深色主题。\n- 原版应用页可在「设置 → 界面」开启经典横排，默认保留网格。",
+      "localizedDescription": "- 修复美化版开启「跟随系统外观」后，部分设备再次启动时黑屏约 5 秒并闪退的问题。\n- 启动时先沿用上次的主题，窗口进入前台后再读取系统外观。已保存的浅色、深色主题选择会保留。\n- 普通版同步更新版本号。两版均保留 iPhone Duo 适配、模块加载、登录和免回环逻辑。",
       "iconURL": "https://pic2.ziyuan.wang/user/sakura/2026/12/livecontainer_icon_52a6cb6e6a411.webp",
       "version": "3.8.18",
-      "versionDate": "2026-12-29T18:54:56Z",
-      "versionDescription": "- 修复「向 LC 注入模块」与 Add-ons 冲突导致部分模块失效、LCModHub 悬浮球不显示的问题，兼容原来的模块目录。\n- 改进 dylib 和 framework 导入及签名，安装失败时显示具体原因。\n- 美化版新增「跟随系统外观」，可分别选择浅色和深色主题。\n- 原版应用页可在「设置 → 界面」开启经典横排，默认保留网格。",
-      "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.18.4-ultimate/LiveContainer-SideStore-3.8.18-Ultimate-ThemeMod.ipa",
-      "size": 89944698,
+      "versionDate": "2026-12-30T06:36:51Z",
+      "versionDescription": "- 修复美化版开启「跟随系统外观」后，部分设备再次启动时黑屏约 5 秒并闪退的问题。\n- 启动时先沿用上次的主题，窗口进入前台后再读取系统外观。已保存的浅色、深色主题选择会保留。\n- 普通版同步更新版本号。两版均保留 iPhone Duo 适配、模块加载、登录和免回环逻辑。",
+      "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.18.6-ultimate/LiveContainer-SideStore-3.8.18-Ultimate-ThemeMod.ipa",
+      "size": 89970604,
       "versions": [
         {
           "version": "3.8.18",
-          "date": "2026-12-29T18:54:56Z",
-          "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.18.4-ultimate/LiveContainer-SideStore-3.8.18-Ultimate-ThemeMod.ipa",
-          "size": 89944698,
-          "localizedDescription": "- 修复「向 LC 注入模块」与 Add-ons 冲突导致部分模块失效、LCModHub 悬浮球不显示的问题，兼容原来的模块目录。\n- 改进 dylib 和 framework 导入及签名，安装失败时显示具体原因。\n- 美化版新增「跟随系统外观」，可分别选择浅色和深色主题。\n- 原版应用页可在「设置 → 界面」开启经典横排，默认保留网格。"
+          "date": "2026-12-30T06:36:51Z",
+          "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.18.6-ultimate/LiveContainer-SideStore-3.8.18-Ultimate-ThemeMod.ipa",
+          "size": 89970604,
+          "localizedDescription": "- 修复美化版开启「跟随系统外观」后，部分设备再次启动时黑屏约 5 秒并闪退的问题。\n- 启动时先沿用上次的主题，窗口进入前台后再读取系统外观。已保存的浅色、深色主题选择会保留。\n- 普通版同步更新版本号。两版均保留 iPhone Duo 适配、模块加载、登录和免回环逻辑。"
+        }
+      ]
+    },
+    {
+      "name": "FilzaJailed27",
+      "bundleIdentifier": "com.34306.filza5",
+      "developerName": "34306",
+      "subtitle": "Filza 文件管理器",
+      "localizedDescription": "**Safety fix** (cf81911)\n- If Filza was closed or removed from memory while it was working on the kernel, opening it again could restart the device (#146). Filza now notices that the last kernel session was cut off and asks for a restart of the device instead of starting a new one. After the restart everything works as before.\n\nEverything else is 3.9. If you run Filza inside LiveContainer, please install it on its own instead: the container can end Filza in the middle of its work.\n\n**Tested:** iPhone Duo, iOS 27.1 — the sandbox escape runs and finishes cleanly. The refusal after a cut-off session was not provoked on a device. The devices fixed in 3.9 (A13 and A16 on 27.0.x, A14/M1 on 27.1+) are still unconfirmed; reports are welcome.",
+      "iconURL": "https://pic2.ziyuan.wang/user/sakura/2026/12/doc_iconfz_320_c258d62223f55.webp",
+      "version": "5.0.1",
+      "versionDate": "2026-12-30T03:04:22Z",
+      "versionDescription": "**Safety fix** (cf81911)\n- If Filza was closed or removed from memory while it was working on the kernel, opening it again could restart the device (#146). Filza now notices that the last kernel session was cut off and asks for a restart of the device instead of starting a new one. After the restart everything works as before.\n\nEverything else is 3.9. If you run Filza inside LiveContainer, please install it on its own instead: the container can end Filza in the middle of its work.\n\n**Tested:** iPhone Duo, iOS 27.1 — the sandbox escape runs and finishes cleanly. The refusal after a cut-off session was not provoked on a device. The devices fixed in 3.9 (A13 and A16 on 27.0.x, A14/M1 on 27.1+) are still unconfirmed; reports are welcome.",
+      "downloadURL": "https://github.com/34306/FilzaJailed27/releases/download/3.9.1/FilzaJailed27.ipa",
+      "size": 21291580,
+      "versions": [
+        {
+          "version": "5.0.1",
+          "date": "2026-12-30T03:04:22Z",
+          "downloadURL": "https://github.com/34306/FilzaJailed27/releases/download/3.9.1/FilzaJailed27.ipa",
+          "size": 21291580,
+          "localizedDescription": "**Safety fix** (cf81911)\n- If Filza was closed or removed from memory while it was working on the kernel, opening it again could restart the device (#146). Filza now notices that the last kernel session was cut off and asks for a restart of the device instead of starting a new one. After the restart everything works as before.\n\nEverything else is 3.9. If you run Filza inside LiveContainer, please install it on its own instead: the container can end Filza in the middle of its work.\n\n**Tested:** iPhone Duo, iOS 27.1 — the sandbox escape runs and finishes cleanly. The refusal after a cut-off session was not provoked on a device. The devices fixed in 3.9 (A13 and A16 on 27.0.x, A14/M1 on 27.1+) are still unconfirmed; reports are welcome."
         }
       ]
     },
@@ -66,28 +110,6 @@
           "downloadURL": "https://github.com/VincentGan260/GlassForSlabs/releases/download/v2.3/GlassForSlabs_2.3.ipa",
           "size": 8333160,
           "localizedDescription": "v2.3 更新日志\n\n新增应用\n· 新增腾讯视频：可开启系统原生玻璃底栏，界面适配问题较多，请谨慎开启。\n\nX\n· 适配 X 12.53，按账号开启七项液态玻璃效果；官方高光入口已开放，高光本身默认关闭，可在 X 的「设置和隐私 → 外观」中开启。\n\nTikTok\n· 支持亚太版：全球版和亚太版都可以检查、开启、关闭和还原底栏液态玻璃。\n\n温馨提示：操作前请先完全退出目标应用；重签时保持默认设置即可。本工具免费开源发布，严禁倒卖。"
-        }
-      ]
-    },
-    {
-      "name": "3uFPSync-iOS",
-      "bundleIdentifier": "com.sociart.fpsync",
-      "developerName": "soci-art",
-      "subtitle": "3u 授权同步工具",
-      "localizedDescription": "简体中文 | [English](https://github.com/soci-art/3uFPSync-iOS/blob/main/docs/RELEASE-1.1.0-build3.en.md)\n\n> [!WARNING]\n> **此版本为针对 iOS 15/16 系统的修复版本，iOS 17 及以上系统可以忽略。**\n> 遇到问题请提交到仓库 issues：https://github.com/soci-art/3uFPSync-iOS/issues\n\n## 修复内容\n\n- 修复 iOS 15/16 开启 LocalDevVPN 后仍显示「隧道未连接」、安装阶段 0 报「无法连接配对端口 10.7.0.1:62078」的问题\n\n### 其它\n- 构建号升至 3（版本号仍为 1.1.0）\n\n## 兼容性\n\n- 最低系统：iOS 15.0\n- iOS 15/16：classic 回环路径（内置回环或 LocalDevVPN，`10.7.0.1:62078` 可达）\n- iOS 17/18/26/27：RSD / RemotePairing；免 VPN 直连需 iOS 26.4+\n- 无线配对：iOS 27\n\n## 已知限制\n\n- 内置回环需要签名带 NetworkExtension 权限（packet-tunnel-provider 与 allow-vpn）；无权限时请用 LocalDevVPN 或其它外部回环\n- 其他账户加密的 IPA 需要填写源 FairPlay 凭证\n- aid 路线已移除\n- iOS 15/16 的 classic 首次授权、TLS ATC 仍未真机验证\n\n## 校验\n\nSHA-256（`3uFPSync-iOS-1.1.0-build3-unsigned.ipa`，build 3）：\n`dfb0ac6ac1752df544b9e95bea100d634113d05e4c23e8c289aad5958c112cba`",
-      "iconURL": "https://pic2.ziyuan.wang/user/sakura/2026/12/icon_fb250cdb395e3.webp",
-      "version": "1.1.0",
-      "versionDate": "2026-12-29T13:49:49Z",
-      "versionDescription": "简体中文 | [English](https://github.com/soci-art/3uFPSync-iOS/blob/main/docs/RELEASE-1.1.0-build3.en.md)\n\n> [!WARNING]\n> **此版本为针对 iOS 15/16 系统的修复版本，iOS 17 及以上系统可以忽略。**\n> 遇到问题请提交到仓库 issues：https://github.com/soci-art/3uFPSync-iOS/issues\n\n## 修复内容\n\n- 修复 iOS 15/16 开启 LocalDevVPN 后仍显示「隧道未连接」、安装阶段 0 报「无法连接配对端口 10.7.0.1:62078」的问题\n\n### 其它\n- 构建号升至 3（版本号仍为 1.1.0）\n\n## 兼容性\n\n- 最低系统：iOS 15.0\n- iOS 15/16：classic 回环路径（内置回环或 LocalDevVPN，`10.7.0.1:62078` 可达）\n- iOS 17/18/26/27：RSD / RemotePairing；免 VPN 直连需 iOS 26.4+\n- 无线配对：iOS 27\n\n## 已知限制\n\n- 内置回环需要签名带 NetworkExtension 权限（packet-tunnel-provider 与 allow-vpn）；无权限时请用 LocalDevVPN 或其它外部回环\n- 其他账户加密的 IPA 需要填写源 FairPlay 凭证\n- aid 路线已移除\n- iOS 15/16 的 classic 首次授权、TLS ATC 仍未真机验证\n\n## 校验\n\nSHA-256（`3uFPSync-iOS-1.1.0-build3-unsigned.ipa`，build 3）：\n`dfb0ac6ac1752df544b9e95bea100d634113d05e4c23e8c289aad5958c112cba`",
-      "downloadURL": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.1.0-build3/3uFPSync-iOS-1.1.0-build3-unsigned.ipa",
-      "size": 9889751,
-      "versions": [
-        {
-          "version": "1.1.0",
-          "date": "2026-12-29T13:49:49Z",
-          "downloadURL": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.1.0-build3/3uFPSync-iOS-1.1.0-build3-unsigned.ipa",
-          "size": 9889751,
-          "localizedDescription": "简体中文 | [English](https://github.com/soci-art/3uFPSync-iOS/blob/main/docs/RELEASE-1.1.0-build3.en.md)\n\n> [!WARNING]\n> **此版本为针对 iOS 15/16 系统的修复版本，iOS 17 及以上系统可以忽略。**\n> 遇到问题请提交到仓库 issues：https://github.com/soci-art/3uFPSync-iOS/issues\n\n## 修复内容\n\n- 修复 iOS 15/16 开启 LocalDevVPN 后仍显示「隧道未连接」、安装阶段 0 报「无法连接配对端口 10.7.0.1:62078」的问题\n\n### 其它\n- 构建号升至 3（版本号仍为 1.1.0）\n\n## 兼容性\n\n- 最低系统：iOS 15.0\n- iOS 15/16：classic 回环路径（内置回环或 LocalDevVPN，`10.7.0.1:62078` 可达）\n- iOS 17/18/26/27：RSD / RemotePairing；免 VPN 直连需 iOS 26.4+\n- 无线配对：iOS 27\n\n## 已知限制\n\n- 内置回环需要签名带 NetworkExtension 权限（packet-tunnel-provider 与 allow-vpn）；无权限时请用 LocalDevVPN 或其它外部回环\n- 其他账户加密的 IPA 需要填写源 FairPlay 凭证\n- aid 路线已移除\n- iOS 15/16 的 classic 首次授权、TLS ATC 仍未真机验证\n\n## 校验\n\nSHA-256（`3uFPSync-iOS-1.1.0-build3-unsigned.ipa`，build 3）：\n`dfb0ac6ac1752df544b9e95bea100d634113d05e4c23e8c289aad5958c112cba`"
         }
       ]
     },
@@ -176,28 +198,6 @@
           "downloadURL": "https://github.com/huami1314/Awe/releases/download/v1.1.2/Awe.ipa",
           "size": 8297361,
           "localizedDescription": "- 修复：iPhone Duo 横过来布局错乱、被锁在竖屏\n- 修复：iPad 离开视频页会被转回竖屏\n- 修复：横屏全屏时点画面不能暂停和继续，长按倍速、上下滑切换也没反应\n- 优化：横屏时进度条在暂停和倍速时才出来，继续播放就渐隐，不再突然闪一下\n- 优化：转屏时画面跟着一起放大，不再跳一下"
-        }
-      ]
-    },
-    {
-      "name": "FilzaJailed27",
-      "bundleIdentifier": "com.34306.filza5",
-      "developerName": "34306",
-      "subtitle": "Filza 文件管理器",
-      "localizedDescription": "**New kernel engine**\n- The iOS 27.0 – 27.2.1 path now uses the Terminus engine as published upstream on 2026-12-27 (814da9c). It works out the kernel and model layout on the device instead of from a table of devices, has models for more Neural Engine generations (A14 among them), and on iPhones with A13 – A18 it switches to a socket-based read/write after set-up, which does not need the Neural Engine for each operation.\n- A kernelcache that an earlier version downloaded is reused; nothing is downloaded again.\n\n**App bundles**\n- Writing into `/var/containers/Bundle/Application/...` is enabled on every device where the new engine writes in one step or through zero only. That now includes A13 – A18 on all supported versions (they were off in 3.7.3). It is still refused, with a message, where the write is not known to be clean.\n\n**Tested**\n- iPad Pro M5, iOS 27.0: sandbox tokens, ownership of root-owned folders (and handing them back), paste and move into an app bundle, the name window closing again.\n- **Not tested by me: any iPhone.** The socket path (A13 – A18) and the A14 models come from upstream and have not run on my devices with this build. If 3.8 fails where 3.7.3 worked, please open an issue with the log and go back to 3.7.3.\n\nDo not close Filza while it is working on a protected folder (a second or two after a paste or delete there): an interrupted kernel session can hang the next one until a reboot, and on A13 – A18 it can restart the phone.",
-      "iconURL": "https://pic2.ziyuan.wang/user/sakura/2026/12/doc_iconfz_320_c258d62223f55.webp",
-      "version": "5.0.1",
-      "versionDate": "2026-12-28T12:06:57Z",
-      "versionDescription": "**New kernel engine**\n- The iOS 27.0 – 27.2.1 path now uses the Terminus engine as published upstream on 2026-12-27 (814da9c). It works out the kernel and model layout on the device instead of from a table of devices, has models for more Neural Engine generations (A14 among them), and on iPhones with A13 – A18 it switches to a socket-based read/write after set-up, which does not need the Neural Engine for each operation.\n- A kernelcache that an earlier version downloaded is reused; nothing is downloaded again.\n\n**App bundles**\n- Writing into `/var/containers/Bundle/Application/...` is enabled on every device where the new engine writes in one step or through zero only. That now includes A13 – A18 on all supported versions (they were off in 3.7.3). It is still refused, with a message, where the write is not known to be clean.\n\n**Tested**\n- iPad Pro M5, iOS 27.0: sandbox tokens, ownership of root-owned folders (and handing them back), paste and move into an app bundle, the name window closing again.\n- **Not tested by me: any iPhone.** The socket path (A13 – A18) and the A14 models come from upstream and have not run on my devices with this build. If 3.8 fails where 3.7.3 worked, please open an issue with the log and go back to 3.7.3.\n\nDo not close Filza while it is working on a protected folder (a second or two after a paste or delete there): an interrupted kernel session can hang the next one until a reboot, and on A13 – A18 it can restart the phone.",
-      "downloadURL": "https://github.com/34306/FilzaJailed27/releases/download/3.8/FilzaJailed27.ipa",
-      "size": 21285184,
-      "versions": [
-        {
-          "version": "5.0.1",
-          "date": "2026-12-28T12:06:57Z",
-          "downloadURL": "https://github.com/34306/FilzaJailed27/releases/download/3.8/FilzaJailed27.ipa",
-          "size": 21285184,
-          "localizedDescription": "**New kernel engine**\n- The iOS 27.0 – 27.2.1 path now uses the Terminus engine as published upstream on 2026-12-27 (814da9c). It works out the kernel and model layout on the device instead of from a table of devices, has models for more Neural Engine generations (A14 among them), and on iPhones with A13 – A18 it switches to a socket-based read/write after set-up, which does not need the Neural Engine for each operation.\n- A kernelcache that an earlier version downloaded is reused; nothing is downloaded again.\n\n**App bundles**\n- Writing into `/var/containers/Bundle/Application/...` is enabled on every device where the new engine writes in one step or through zero only. That now includes A13 – A18 on all supported versions (they were off in 3.7.3). It is still refused, with a message, where the write is not known to be clean.\n\n**Tested**\n- iPad Pro M5, iOS 27.0: sandbox tokens, ownership of root-owned folders (and handing them back), paste and move into an app bundle, the name window closing again.\n- **Not tested by me: any iPhone.** The socket path (A13 – A18) and the A14 models come from upstream and have not run on my devices with this build. If 3.8 fails where 3.7.3 worked, please open an issue with the log and go back to 3.7.3.\n\nDo not close Filza while it is working on a protected folder (a second or two after a paste or delete there): an interrupted kernel session can hang the next one until a reboot, and on A13 – A18 it can restart the phone."
         }
       ]
     },
