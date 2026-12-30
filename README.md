@@ -1,8 +1,9 @@
 # 321-apps
+自用整合软件源，收录当下热门的开源应用，可在SideStore、Gnoix、全能签、LCSign上使用。
 
-软件源地址：<https://cdn.jsdelivr.net/gh/majinnn/321-apps@main/apps.json>
+软件源地址：`https://raw.githubusercontent.com/majinnn/321-apps/refs/heads/main/apps.json`
 
-## 已收录开源应用
+## 已收录开源应用 28
 
 - [WCLab](https://github.com/huami1314/WCLab)
 - [GestaltX](https://github.com/huami1314/GestaltX)
