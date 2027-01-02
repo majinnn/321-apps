@@ -4,6 +4,28 @@
   "sourceURL": "https://cdn.jsdelivr.net/gh/majinnn/321-apps@main/apps.json",
   "apps": [
     {
+      "name": "LiveContainer-Ultimate",
+      "bundleIdentifier": "com.kdt.livecontainer",
+      "developerName": "123huaiyy",
+      "subtitle": "LiveContainer 三合一版",
+      "localizedDescription": "- 修复登录问题，SideStore 接入 iLoader 登录方式。首次登录后，会话保存在设备钥匙串中，重新打开时自动验证并尝试恢复。\r\n- 修复登录后再次进入 SideStore 可能闪退的问题。手动和后台续签会等待登录恢复完成，减少启动时刷新失败的情况。\r\n- 日常续签优先只更新描述文件，兼容时无需重新安装整个应用。签名不兼容时自动回退到整包重签。\r\n- 改进开发证书复用。遇到证书数量上限（7460）时会再次检查可用证书，仍需释放名额时可在前台选择并确认。后台不会自动撤销证书。\r\n\r\n**升级提示**　请选用原来的版本覆盖安装。首次切换到 iLoader 可能需要重新登录。撤销证书会影响使用它的其他应用和设备，不确定用途时请取消。",
+      "iconURL": "https://pic2.ziyuan.wang/user/sakura/2026/12/livecontainer_icon_52a6cb6e6a411.webp",
+      "version": "3.8.19",
+      "versionDate": "2027-01-01T23:24:54Z",
+      "versionDescription": "- 修复登录问题，SideStore 接入 iLoader 登录方式。首次登录后，会话保存在设备钥匙串中，重新打开时自动验证并尝试恢复。\r\n- 修复登录后再次进入 SideStore 可能闪退的问题。手动和后台续签会等待登录恢复完成，减少启动时刷新失败的情况。\r\n- 日常续签优先只更新描述文件，兼容时无需重新安装整个应用。签名不兼容时自动回退到整包重签。\r\n- 改进开发证书复用。遇到证书数量上限（7460）时会再次检查可用证书，仍需释放名额时可在前台选择并确认。后台不会自动撤销证书。\r\n\r\n**升级提示**　请选用原来的版本覆盖安装。首次切换到 iLoader 可能需要重新登录。撤销证书会影响使用它的其他应用和设备，不确定用途时请取消。",
+      "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.19.9-ultimate/LiveContainer-SideStore-3.8.19-Ultimate-ThemeMod.ipa",
+      "size": 94013572,
+      "versions": [
+        {
+          "version": "3.8.19",
+          "date": "2027-01-01T23:24:54Z",
+          "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.19.9-ultimate/LiveContainer-SideStore-3.8.19-Ultimate-ThemeMod.ipa",
+          "size": 94013572,
+          "localizedDescription": "- 修复登录问题，SideStore 接入 iLoader 登录方式。首次登录后，会话保存在设备钥匙串中，重新打开时自动验证并尝试恢复。\r\n- 修复登录后再次进入 SideStore 可能闪退的问题。手动和后台续签会等待登录恢复完成，减少启动时刷新失败的情况。\r\n- 日常续签优先只更新描述文件，兼容时无需重新安装整个应用。签名不兼容时自动回退到整包重签。\r\n- 改进开发证书复用。遇到证书数量上限（7460）时会再次检查可用证书，仍需释放名额时可在前台选择并确认。后台不会自动撤销证书。\r\n\r\n**升级提示**　请选用原来的版本覆盖安装。首次切换到 iLoader 可能需要重新登录。撤销证书会影响使用它的其他应用和设备，不确定用途时请取消。"
+        }
+      ]
+    },
+    {
       "name": "Cyanide-terminus",
       "bundleIdentifier": "com.zeroxjf.ios-cyanide1",
       "developerName": "kolbicz",
@@ -44,28 +66,6 @@
           "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v2.7.5/SideInstaller.ipa",
           "size": 14078940,
           "localizedDescription": "## v2.7.5: Sign-in gets past Apple's error -20970\n\n### Fixed\n- **Sign-in gets past Apple's error -20970**, \"Your account information was entered incorrectly\". Since 1 January 2027 Apple refuses the serial number SideInstaller 2.7.3 and 2.7.4 signed in with, whatever the address, so your account and your password are fine. SideInstaller now uses another one, as iLoader 2.4.9 does. Apple may ask for a verification code again.\n- **SideStore gets the new number too.** Installing it again with SideInstaller replaces the old one, also in a SideStore you've already opened.\n- With the old number typed by hand in Settings › Anisette Server › Client config, the error now points there.\n\n### Updating from 2.7.2, 2.7.3 or 2.7.4\nThese versions can't sign in to sign their own update until you change the number by hand: open Settings › Anisette Server › Client config, enter `C02000010000` as the serial number, save, and sign in again. Or install 2.7.5 from [sideinstaller.net](https://sideinstaller.net/).\n\nThanks to @Maotechh for the fix (#297)."
-        }
-      ]
-    },
-    {
-      "name": "LiveContainer-Ultimate",
-      "bundleIdentifier": "com.kdt.livecontainer",
-      "developerName": "123huaiyy",
-      "subtitle": "LiveContainer 三合一版",
-      "localizedDescription": "- 升级到 LiveContainer 3.8.19，恢复官方横排列表，可按名称、安装时间或最近启动排序。美化版在设置中选择「列表」使用官方横排，切回「网格」恢复主题主页。\n- 修复旧版自定义排序在拖动后可能被覆盖的问题，保留 Tweaks 和 Add-ons 独立加载、多任务横屏及悬浮切换。\n- 内置 StikDebug 升级至 3.4.0，更新离线 DDI。重新进入 SideStore 时尝试恢复缺失的远程配对协议设置。\n- 增加账号保护，已有登录数据时停用一键配置，登录失败时避免主动退出已有账号。\n\n**登录提醒**  本版未合并 PR #35，未确认解决 SideStore 新登录报错 -20970。已登录用户请勿退出账号。登录和续签尚未经过真机验证。",
-      "iconURL": "https://pic2.ziyuan.wang/user/sakura/2026/12/livecontainer_icon_52a6cb6e6a411.webp",
-      "version": "3.8.19",
-      "versionDate": "2027-01-01T10:50:31Z",
-      "versionDescription": "- 升级到 LiveContainer 3.8.19，恢复官方横排列表，可按名称、安装时间或最近启动排序。美化版在设置中选择「列表」使用官方横排，切回「网格」恢复主题主页。\n- 修复旧版自定义排序在拖动后可能被覆盖的问题，保留 Tweaks 和 Add-ons 独立加载、多任务横屏及悬浮切换。\n- 内置 StikDebug 升级至 3.4.0，更新离线 DDI。重新进入 SideStore 时尝试恢复缺失的远程配对协议设置。\n- 增加账号保护，已有登录数据时停用一键配置，登录失败时避免主动退出已有账号。\n\n**登录提醒**  本版未合并 PR #35，未确认解决 SideStore 新登录报错 -20970。已登录用户请勿退出账号。登录和续签尚未经过真机验证。",
-      "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.19.1-ultimate/LiveContainer-SideStore-3.8.19-Ultimate-ThemeMod.ipa",
-      "size": 89757009,
-      "versions": [
-        {
-          "version": "3.8.19",
-          "date": "2027-01-01T10:50:31Z",
-          "downloadURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/releases/download/v3.8.19.1-ultimate/LiveContainer-SideStore-3.8.19-Ultimate-ThemeMod.ipa",
-          "size": 89757009,
-          "localizedDescription": "- 升级到 LiveContainer 3.8.19，恢复官方横排列表，可按名称、安装时间或最近启动排序。美化版在设置中选择「列表」使用官方横排，切回「网格」恢复主题主页。\n- 修复旧版自定义排序在拖动后可能被覆盖的问题，保留 Tweaks 和 Add-ons 独立加载、多任务横屏及悬浮切换。\n- 内置 StikDebug 升级至 3.4.0，更新离线 DDI。重新进入 SideStore 时尝试恢复缺失的远程配对协议设置。\n- 增加账号保护，已有登录数据时停用一键配置，登录失败时避免主动退出已有账号。\n\n**登录提醒**  本版未合并 PR #35，未确认解决 SideStore 新登录报错 -20970。已登录用户请勿退出账号。登录和续签尚未经过真机验证。"
         }
       ]
     },
